@@ -2,14 +2,20 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const stats = [
-  { value: "50,000+", label: "Tools", color: "text-blue-600" },
-  { value: "600+", label: "Categories", color: "text-indigo-600" },
-  { value: "Daily", label: "Updated", color: "text-violet-600" },
-  { value: "100%", label: "Free Search", color: "text-blue-600" },
-];
+export default function StatsSection({
+  toolCount,
+  categoryCount,
+}: {
+  toolCount: number;
+  categoryCount: number;
+}) {
+  const stats = [
+    { value: String(toolCount), label: "Tools reviewed", color: "text-blue-600" },
+    { value: String(categoryCount), label: "Categories", color: "text-indigo-600" },
+    { value: "Pros & cons", label: "On every tool", color: "text-violet-600" },
+    { value: "Free", label: "To browse", color: "text-blue-600" },
+  ];
 
-export default function StatsSection() {
   const [isVisible, setIsVisible] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 

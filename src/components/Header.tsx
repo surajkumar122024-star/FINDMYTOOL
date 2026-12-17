@@ -54,12 +54,18 @@ export default function Header() {
           >
             Trending
           </a>
-          <a
-            href="#about"
+          <Link
+            href="/about"
             className="text-sm font-medium text-zinc-600 transition-colors hover:text-blue-600"
           >
             About
-          </a>
+          </Link>
+          <Link
+            href="/contact"
+            className="text-sm font-medium text-zinc-600 transition-colors hover:text-blue-600"
+          >
+            Contact
+          </Link>
         </nav>
 
         {/* Action Button & Menu */}
@@ -127,13 +133,20 @@ export default function Header() {
             >
               Trending
             </a>
-            <a
-              href="#about"
+            <Link
+              href="/about"
               onClick={() => setIsOpen(false)}
               className="block rounded-lg px-3 py-2 text-base font-medium text-zinc-950 hover:bg-zinc-50 hover:text-blue-600"
             >
               About
-            </a>
+            </Link>
+            <Link
+              href="/contact"
+              onClick={() => setIsOpen(false)}
+              className="block rounded-lg px-3 py-2 text-base font-medium text-zinc-950 hover:bg-zinc-50 hover:text-blue-600"
+            >
+              Contact
+            </Link>
           </div>
         </div>
       )}

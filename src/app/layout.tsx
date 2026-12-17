@@ -17,29 +17,25 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://findmytool-gamma.vercel.app"),
+  metadataBase: new URL("https://findmytool-eight.vercel.app"),
   title: {
-    default: "FindMyTool - Best Free Online Tools Directory",
+    default: "FindMyTool - A Curated Directory of Online Tools",
     template: "%s | FindMyTool",
   },
   description:
-    "Discover 100+ free online tools for developers, students & professionals - converters, calculators, generators, and utilities, all in one place.",
+    "Browse reviewed online tools for AI, design, coding, video, audio, SEO and productivity, with pros, cons and alternatives for each.",
   keywords: [
-    "free online tools",
-    "online tool finder",
-    "best web tools",
-    "developer tools online",
-    "free converters",
-    "free calculators",
+    "online tools directory",
+    "best online tools",
+    "AI tools",
     "productivity tools",
-    "utility tools website",
     "findmytool",
   ],
   authors: [{ name: "Suraj Kumar" }],
     openGraph: {
-    title: "FindMyTool - Best Free Online Tools Directory",
-    description: "Find the right free online tool in seconds.",
-    url: "https://findmytool-gamma.vercel.app",
+    title: "FindMyTool - A Curated Directory of Online Tools",
+    description: "Compare online tools with pros, cons and alternatives.",
+    url: "https://findmytool-eight.vercel.app",
     siteName: "FindMyTool",
     type: "website",
     images: ["/og-image.png"],
@@ -47,9 +43,10 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "FindMyTool",
-    description: "Best free online tools, all in one place.",
+    description: "A curated directory of online tools.",
     images: ["/og-image.png"],
   },
+  alternates: { canonical: "https://findmytool-eight.vercel.app" },
   robots: {
     index: true,
     follow: true,

@@ -2,7 +2,7 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer id="about" className="border-t border-zinc-100 bg-zinc-50/50">
+    <footer className="border-t border-zinc-100 bg-zinc-50/50">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
           {/* Brand Col */}
@@ -31,7 +31,7 @@ export default function Footer() {
               </div>
             </div>
             <p className="text-sm text-zinc-500 leading-relaxed">
-              Discover the absolute best tools, extensions, and SaaS applications. Empowering creators and builders to find the exact tools they need.
+              A curated directory of online tools with pros, cons and alternatives for each listing.
             </p>
           </div>
 
@@ -52,6 +52,16 @@ export default function Footer() {
               <li>
                 <a href="#featured" className="text-sm text-zinc-500 hover:text-blue-600 transition-colors">
                   Featured Products
+                </a>
+              </li>
+              <li>
+                <a href="/about" className="text-sm text-zinc-500 hover:text-blue-600 transition-colors">
+                  About
+                </a>
+              </li>
+              <li>
+                <a href="/contact" className="text-sm text-zinc-500 hover:text-blue-600 transition-colors">
+                  Contact
                 </a>
               </li>
             </ul>
@@ -112,7 +122,7 @@ export default function Footer() {
             &copy; {currentYear} FindMyTool. All rights reserved. Built with Next.js & React.
           </p>
           <p className="text-xs text-zinc-400 max-w-md md:text-right">
-            Disclaimer: The tools listed here are for informational purposes. Ratings represent community consensus.
+            Disclaimer: The tools listed here are for informational purposes. Scores are the editor&apos;s own opinion.
           </p>
         </div>
       </div>

@@ -98,7 +98,7 @@ export default function CategoryCard({ category }: CategoryCardProps) {
 
   return (
     <a
-      href={`#category-${category.slug}`}
+      href={`/category/${category.slug}`}
       className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-zinc-100 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-100 hover:shadow-md"
     >
       <div className="flex items-start gap-4">

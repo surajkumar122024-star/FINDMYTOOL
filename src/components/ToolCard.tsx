@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Tool } from "@/types";
 
 interface ToolCardProps {
@@ -114,10 +115,8 @@ export default function ToolCard({ tool }: ToolCardProps) {
         </div>
 
         {/* View Details Button */}
-        <a
-          href={tool.website}
-          target="_blank"
-          rel="noopener noreferrer"
+        <Link
+          href={`/tools/${tool.slug}`}
           className="inline-flex items-center justify-center rounded-xl bg-zinc-900 px-3.5 py-1.5 text-xs font-semibold text-white transition-all hover:bg-blue-600 hover:shadow-lg hover:shadow-blue-500/10"
         >
           View Details
@@ -133,7 +132,7 @@ export default function ToolCard({ tool }: ToolCardProps) {
               clipRule="evenodd"
             />
           </svg>
-        </a>
+        </Link>
       </div>
     </article>
   );

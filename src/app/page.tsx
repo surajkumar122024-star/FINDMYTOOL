@@ -84,8 +84,12 @@ export default function Home() {
   ];
 
   const trendingTools = [...tools].sort((a, b) => b.rating - a.rating).slice(0, 4);
-  const featuredAITools = tools.filter((t) => t.category === "AI Tools").slice(0, 4);
-  const featuredTools = tools.slice(4, 12);
+  const shown = new Set(trendingTools.map((t) => t.id));
+  const featuredAITools = tools
+    .filter((t) => t.category === "AI Tools" && !shown.has(t.id))
+    .slice(0, 4);
+  featuredAITools.forEach((t) => shown.add(t.id));
+  const featuredTools = tools.filter((t) => !shown.has(t.id)).slice(0, 8);
 
   // Category chips with emoji icons
   const categoryChips = [
@@ -123,7 +127,7 @@ export default function Home() {
             {/* Badge */}
             <div className="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50/80 px-4 py-1.5 text-xs font-semibold text-blue-700 backdrop-blur-sm">
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-blue-500" />
-              The #1 Tool Discovery Platform
+              A curated directory of online tools
             </div>
 
             {/* Headline */}
@@ -136,8 +140,8 @@ export default function Home() {
 
             {/* Sub-headline */}
             <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-slate-500 sm:text-xl">
-              Browse 50,000+ curated AI tools, productivity apps, design utilities,
-              coding helpers, and more — all in one place.
+              Browse reviewed tools for AI, design, coding, video, audio, SEO and
+              productivity. Every listing has pros, cons and alternatives.
             </p>
 
 {/* Search Bar */}
@@ -160,7 +164,7 @@ export default function Home() {
               </div>
 
             {/* Animated Stats */}
-            <StatsSection />
+            <StatsSection toolCount={tools.length} categoryCount={categories.length} />
           </div>
         </section>
 
@@ -174,7 +178,7 @@ export default function Home() {
               Browse by Category
             </h2>
             <p className="text-sm text-slate-500 sm:text-base">
-              Explore tools across 10+ popular categories.
+              Explore tools across 10 categories.
             </p>
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
@@ -199,7 +203,7 @@ export default function Home() {
                   Trending Tools
                 </h2>
                 <p className="mt-1 text-sm text-slate-500 sm:text-base">
-                  Top-rated utilities loved by the community this week.
+                  Our highest-scored tools.
                 </p>
               </div>
               <a
@@ -229,7 +233,7 @@ export default function Home() {
                   Featured AI Tools
                 </h2>
                 <p className="mt-1 text-sm text-slate-500 sm:text-base">
-                  The most powerful AI tools available right now.
+                  AI assistants and generators we have reviewed.
                 </p>
               </div>
               <a
@@ -262,7 +266,7 @@ export default function Home() {
                   Featured Directory
                 </h2>
                 <p className="mt-1 text-sm text-slate-500 sm:text-base">
-                  Handpicked tools curated for maximum productivity and output.
+                  Tools picked by the editor, each with its own review page.
                 </p>
               </div>
               <a
@@ -291,8 +295,7 @@ export default function Home() {
                 </span>
               </h2>
               <p className="mt-4 text-base leading-relaxed text-slate-500 sm:text-lg">
-                We take the hassle out of software discovery so you can focus on
-                what matters — building great things.
+                Every listing is written for people choosing between tools: what it does, who it suits and what to watch out for.
               </p>
             </div>
 
@@ -301,20 +304,20 @@ export default function Home() {
                 {
                   icon: "✅",
                   bg: "bg-blue-50",
-                  title: "Curated & Vetted",
-                  desc: "Every tool is hand-vetted to guarantee real utility and quality.",
+                  title: "Written by hand",
+                  desc: "Each listing is written from the official site, with pros, cons and alternatives.",
                 },
                 {
                   icon: "⚡",
                   bg: "bg-emerald-50",
-                  title: "Lightning Fast",
-                  desc: "Static pages and server components for instant response times.",
+                  title: "Easy to compare",
+                  desc: "Every tool page links to similar tools so you can compare options quickly.",
                 },
                 {
                   icon: "💰",
                   bg: "bg-violet-50",
                   title: "Pricing Transparency",
-                  desc: "Clear Free / Paid / Freemium labels so you always know what to expect.",
+                  desc: "Free, Paid and Free / Paid labels, with a reminder to confirm current plans on the official site.",
                 },
               ].map((f) => (
                 <div
