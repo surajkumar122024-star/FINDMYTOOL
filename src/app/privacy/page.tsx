@@ -1,90 +1,113 @@
-// src/app/privacy/page.tsx
 import type { Metadata } from "next";
+import LegalPage from "@/components/LegalPage";
+import { SITE_URL, CONTACT_EMAIL } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "Read the FindMyTool privacy policy to understand how we collect, use, and protect your data, including cookies and third-party advertising.",
+    "How FindMyTool collects, uses and protects information, including cookies, Google AdSense advertising and your choices.",
+  alternates: { canonical: `${SITE_URL}/privacy` },
 };
 
 export default function PrivacyPage() {
   return (
-    <main className="min-h-screen bg-white text-gray-800 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-      <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-2">Privacy Policy</h1>
-      <p className="text-sm text-gray-500 mb-8">Last updated: August 2026</p>
-
-      <p className="mb-4 leading-relaxed">
-        This Privacy Policy explains how FindMyTool ("we", "us", "our")
-        collects, uses, and protects information when you use our website
-        (the "Site").
-      </p>
-
-      <h2 className="text-xl font-semibold text-gray-900 mt-8 mb-3">1. Information We Collect</h2>
-      <p className="mb-4 leading-relaxed">
-        We may collect non-personal information such as browser type, device
-        type, pages visited, and time spent on the Site through analytics
-        tools. If you contact us via email, we collect the information you
-        voluntarily provide, such as your name and email address.
-      </p>
-
-      <h2 className="text-xl font-semibold text-gray-900 mt-8 mb-3">2. Cookies</h2>
-      <p className="mb-4 leading-relaxed">
-        We use cookies to improve user experience and to serve relevant
-        advertisements. Cookies are small text files stored on your device
-        that help us understand how visitors use our Site.
-      </p>
-
-      <h2 className="text-xl font-semibold text-gray-900 mt-8 mb-3">3. Third-Party Advertising (Google AdSense)</h2>
-      <p className="mb-4 leading-relaxed">
-        We use Google AdSense to display advertisements on this Site.
-        Google, as a third-party vendor, uses cookies to serve ads based on a
-        user's prior visits to this and other websites. Google's use of
-        advertising cookies enables it and its partners to serve ads based on
-        your visit to this Site and/or other sites on the Internet.
-      </p>
-      <p className="mb-4 leading-relaxed">
-        You may opt out of personalized advertising by visiting{" "}
-        <a
-          href="https://adssettings.google.com"
-          className="text-indigo-600 underline hover:text-indigo-500"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Google Ads Settings
-        </a>
-        .
-      </p>
-
-      <h2 className="text-xl font-semibold text-gray-900 mt-8 mb-3">4. Third-Party Links</h2>
-      <p className="mb-4 leading-relaxed">
-        Our Site links to third-party tools and websites listed in our
-        directory. We are not responsible for the privacy practices or
-        content of those external sites.
-      </p>
-
-      <h2 className="text-xl font-semibold text-gray-900 mt-8 mb-3">5. Data Security</h2>
-      <p className="mb-4 leading-relaxed">
-        We take reasonable measures to protect the information we collect,
-        but no method of transmission over the internet is 100% secure.
-      </p>
-
-      <h2 className="text-xl font-semibold text-gray-900 mt-8 mb-3">6. Children's Privacy</h2>
-      <p className="mb-4 leading-relaxed">
-        Our Site is not directed at children under 13, and we do not
-        knowingly collect personal information from children.
-      </p>
-
-      <h2 className="text-xl font-semibold text-gray-900 mt-8 mb-3">7. Changes to This Policy</h2>
-      <p className="mb-4 leading-relaxed">
-        We may update this Privacy Policy from time to time. Changes will be
-        posted on this page with an updated revision date.
-      </p>
-
-      <h2 className="text-xl font-semibold text-gray-900 mt-8 mb-3">8. Contact Us</h2>
-      <p className="leading-relaxed">
-        If you have questions about this Privacy Policy, please reach out via
-        the email listed in our footer.
-      </p>
-    </main>
+    <LegalPage
+      title="Privacy Policy"
+      updated="December 17, 2026"
+      intro="This Privacy Policy explains what information FindMyTool (the Site) collects, how it is used and what choices you have. FindMyTool is an independent directory of online tools run by Suraj Kumar. By using the Site you agree to the practices described here."
+      sections={[
+        {
+          heading: "Information we collect",
+          paragraphs: [
+            "We do not ask you to create an account, and the Site does not sell products. We collect only the following:",
+          ],
+          list: [
+            "Usage and device data: standard technical data such as IP address, browser type, device type, pages viewed and referring page. This is generated by your browser and our hosting provider when you visit.",
+            "Search terms: words you type in the search box are used to show results. We do not link them to your identity.",
+            "Messages you send us: if you email us, we receive your email address and whatever you choose to include.",
+            "Cookies and similar technologies: described in the next section.",
+          ],
+        },
+        {
+          heading: "Cookies and advertising",
+          paragraphs: [
+            "Our Cookie Policy at /cookies gives more detail on the cookies and similar technologies mentioned here.",
+            "Cookies are small files stored on your device. The Site, or services embedded in it, may use cookies to remember settings, measure traffic and show advertising.",
+            "We use, or may use, Google AdSense to display ads. Google and its partners use cookies and similar technologies to serve ads based on your visits to this and other websites. Google\u2019s use of advertising cookies enables it and its partners to serve ads to you based on your visit to this Site and other sites on the internet. Third-party vendors, including Google, may also use web beacons and identifiers for measurement and ad delivery.",
+            "Where the law requires your consent for personalised advertising or non-essential cookies (for example in the European Economic Area, the United Kingdom and some other regions), a consent message may be shown and you can accept or decline.",
+          ],
+        },
+        {
+          heading: "Your advertising choices",
+          list: [
+            "You can manage or turn off personalised ads in Google Ads Settings at adssettings.google.com.",
+            "You can opt out of personalised advertising from many vendors at aboutads.info and optout.networkadvertising.org (and youronlinechoices.eu in Europe).",
+            "You can block or delete cookies in your browser settings. Some features may not work as expected if you do.",
+            "To learn how Google uses data from sites that use its services, visit policies.google.com/technologies/partner-sites.",
+          ],
+        },
+        {
+          heading: "How we use information",
+          list: [
+            "To run, secure and improve the Site and understand which pages are useful.",
+            "To show advertising that keeps the Site free to use.",
+            "To reply to messages, corrections and tool suggestions.",
+            "To detect abuse, fix errors and meet legal obligations.",
+          ],
+        },
+        {
+          heading: "Third-party services",
+          paragraphs: [
+            "The Site relies on a few outside services, each with its own privacy policy:",
+          ],
+          list: [
+            "Hosting: the Site is hosted on Vercel, which may keep server logs.",
+            "Logos: tool logos are loaded from Google\u2019s favicon service, so your browser makes a request to Google when a logo is shown.",
+            "Advertising: Google AdSense, as described above.",
+            "Search visibility: we use Google Search Console to understand how the Site appears in search results.",
+          ],
+        },
+        {
+          heading: "Links to other websites",
+          paragraphs: [
+            "Tool pages link to the official websites of the tools we list. Those sites are not controlled by us. When you leave FindMyTool, their privacy practices apply, so please read their policies before you sign up or upload anything.",
+          ],
+        },
+        {
+          heading: "Sharing of information",
+          paragraphs: [
+            "We do not sell your personal information. We may share limited data with service providers that help us run the Site (such as hosting and advertising partners), or when required by law or to protect our rights and users.",
+          ],
+        },
+        {
+          heading: "Data retention and security",
+          paragraphs: [
+            "We keep emails you send us only as long as needed to respond and keep reasonable records. We use reasonable measures to protect information, but no website or internet transmission is completely secure.",
+          ],
+        },
+        {
+          heading: "Your rights",
+          paragraphs: [
+            "Depending on where you live (for example under the GDPR, UK GDPR or California privacy law), you may have the right to access, correct or delete personal information we hold about you, to object to or restrict certain processing, and to withdraw consent. Because we collect very little personal information, the main data we can act on is email correspondence. To make a request, contact us using the details below.",
+          ],
+        },
+        {
+          heading: "Children\u2019s privacy",
+          paragraphs: [
+            "The Site is not directed to children under 13, and we do not knowingly collect personal information from them. If you believe a child has sent us personal information, contact us and we will delete it.",
+          ],
+        },
+        {
+          heading: "Changes to this policy",
+          paragraphs: [
+            "We may update this policy from time to time. The date at the top shows when it last changed. Continued use of the Site after an update means you accept the revised policy.",
+          ],
+        },
+        {
+          heading: "Contact",
+          paragraphs: [`For privacy questions or requests, email ${CONTACT_EMAIL}.`],
+        },
+      ]}
+    />
   );
 }

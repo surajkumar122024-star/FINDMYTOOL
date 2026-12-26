@@ -1,12 +1,14 @@
 import { MetadataRoute } from "next";
 import toolsData from "@/data/tools.json";
 import { Tool } from "@/types";
+import { collections } from "@/data/collections";
+import { SITE_URL } from "@/data/site";
 
-const baseUrl = "https://findmytool-eight.vercel.app";
+const baseUrl = SITE_URL;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const tools = toolsData as Tool[];
-  const pages = ["", "/about", "/contact", "/privacy", "/terms", "/disclaimer"].map((p) => ({
+  const pages = ["", "/tools", "/guide", "/about", "/contact", "/privacy", "/terms", "/disclaimer", "/cookies"].map((p) => ({
     url: `${baseUrl}${p}`,
     lastModified: new Date(),
   }));
@@ -18,5 +20,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${baseUrl}/category/${c.toLowerCase().replace(/\s+/g, "-")}`,
     lastModified: new Date(),
   }));
-  return [...pages, ...categoryPages, ...toolPages];
+  const bestPages = collections.map((c) => ({
+    url: `${baseUrl}/best/${c.slug}`,
+    lastModified: new Date(),
+  }));
+  return [...pages, ...categoryPages, ...bestPages, ...toolPages];
 }

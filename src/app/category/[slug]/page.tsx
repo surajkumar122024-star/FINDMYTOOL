@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import toolsData from "@/data/tools.json";
 import ToolCard from "@/components/ToolCard";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import AdSlot from "@/components/AdSlot";
 import { Tool } from "@/types";
+import { SITE_URL } from "@/data/site";
 
 const tools = toolsData as Tool[];
 const toSlug = (name: string) => name.toLowerCase().replace(/\s+/g, "-");
@@ -26,7 +28,7 @@ export async function generateMetadata({
   return {
     title: name,
     description: `Reviewed ${name.toLowerCase()} with pros, cons and alternatives.`,
-    alternates: { canonical: `https://findmytool-eight.vercel.app/category/${slug}` },
+    alternates: { canonical: `${SITE_URL}/category/${slug}` },
   };
 }
 
@@ -42,9 +44,7 @@ export default async function CategoryPage({
 
   return (
     <main className="max-w-5xl mx-auto px-4 py-16">
-      <Link href="/" className="text-indigo-600 text-sm hover:underline">
-        ← Back to Home
-      </Link>
+      <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "All Tools", href: "/tools" }, { name }]} />
       <h1 className="mt-6 text-3xl font-extrabold text-slate-900">{name}</h1>
       <p className="mt-2 text-slate-500">
         {list.length} {list.length === 1 ? "tool" : "tools"} reviewed in this category.
@@ -54,6 +54,7 @@ export default async function CategoryPage({
           <ToolCard key={tool.id} tool={tool} />
         ))}
       </div>
+      <AdSlot slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_INARTICLE} />
     </main>
   );
 }

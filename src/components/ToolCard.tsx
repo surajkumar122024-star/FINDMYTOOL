@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ToolLogo from "@/components/ToolLogo";
 import { Tool } from "@/types";
 
 interface ToolCardProps {
@@ -54,10 +55,7 @@ export default function ToolCard({ tool }: ToolCardProps) {
       <div className="relative">
         {/* Card Header (Logo and Badges) */}
         <div className="flex items-start justify-between gap-4 mb-4">
-          {/* Logo Placeholder */}
-          <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-tr ${getGradient(tool.category)} text-white font-bold shadow-md shadow-black/5`}>
-            {tool.name.charAt(0)}
-          </div>
+          <ToolLogo name={tool.name} website={tool.website} size={48} />
 
           {/* Pricing & Category Badges */}
           <div className="flex flex-wrap items-center justify-end gap-1.5">

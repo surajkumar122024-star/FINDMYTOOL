@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { searchTools, Tool } from "@/lib/search";
+import ToolLogo from "@/components/ToolLogo";
 
 export default function SearchBar() {
   const [query, setQuery] = useState("");
@@ -75,7 +76,7 @@ export default function SearchBar() {
           onChange={(e) => setQuery(e.target.value)}
           onKeyDown={handleKeyDown}
           onFocus={() => query.trim() && setIsOpen(true)}
-          placeholder="Search any tool... (ChatGPT, Canva, Cursor, Remove.bg...)"
+          placeholder="Search tools, e.g. ChatGPT, Canva, Cursor, Notion"
           className="flex-1 outline-none text-gray-800 text-base bg-transparent"
         />
         <button
@@ -97,9 +98,7 @@ export default function SearchBar() {
                 index === activeIndex ? "bg-gray-50" : ""
               }`}
             >
-              <div className="w-8 h-8 rounded-md bg-indigo-100 text-indigo-600 flex items-center justify-center font-bold text-sm shrink-0">
-                {tool.name.charAt(0)}
-              </div>
+              <ToolLogo name={tool.name} website={tool.website} size={32} />
               <div className="min-w-0">
                 <p className="font-medium text-gray-900 truncate">{tool.name}</p>
                 <p className="text-xs text-gray-500 truncate">{tool.category}</p>

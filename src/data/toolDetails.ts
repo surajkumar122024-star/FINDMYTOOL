@@ -169,4 +169,164 @@ export const toolDetails: Record<string, ToolDetail> = {
     cons: ["Built mainly for software teams", "Less flexible than all-in-one workspaces"],
     alternatives: ["notion"],
   },
+  perplexity: {
+    overview:
+      "Perplexity works like a search engine that writes the answer for you. You ask a question, it searches the web and replies with a short summary and numbered source links, so you can check where each claim came from. It is useful for research and quick fact-finding. A free tier is available, and paid plans add more advanced searches. Always open the sources for anything important.",
+    bestFor: ["Research and fact-finding", "Quick summaries with sources", "Comparing products or topics"],
+    pros: ["Shows sources for its answers", "Fast for research questions", "Free tier available"],
+    cons: ["Summaries can still miss nuance", "Best features need a paid plan"],
+    alternatives: ["chatgpt", "google-gemini", "claude"],
+  },
+  "google-gemini": {
+    overview:
+      "Gemini is Google's AI assistant. You can chat with it to draft text, explain topics, help with code and brainstorm ideas, and in some Google accounts it connects with apps such as Gmail and Docs. A free version is available, and paid Google plans unlock more capable models and higher limits. Features differ by country and account type, so check what your account includes.",
+    bestFor: ["Users who live in Google apps", "Everyday writing and questions", "Brainstorming and summaries"],
+    pros: ["Free to try with a Google account", "Works with other Google products"],
+    cons: ["Features vary by account and region", "Answers need fact-checking"],
+    alternatives: ["chatgpt", "claude", "perplexity"],
+  },
+  photopea: {
+    overview:
+      "Photopea is an image editor that runs entirely in your browser and looks a lot like Photoshop. It opens PSD files and many other formats, supports layers, masks and filters, and exports to common image types. It is free with ads, and a paid plan removes the ads. It is a handy option when you cannot install desktop software.",
+    bestFor: ["Quick photo edits without installing software", "Opening PSD and layered files", "Basic graphic design"],
+    pros: ["Free to use", "Familiar layout for Photoshop users", "Runs in the browser"],
+    cons: ["Free version shows ads", "Performance depends on your browser and file size"],
+    alternatives: ["canva", "figma", "remove-bg"],
+  },
+  smallpdf: {
+    overview:
+      "Smallpdf is a web-based PDF toolbox. You can compress, merge, split, convert, sign and edit PDFs without installing anything. The free tier has daily limits on how many tasks you can run, and paid plans lift them. As with any online file tool, avoid uploading documents that contain sensitive personal or financial details.",
+    bestFor: ["Occasional PDF tasks", "Signing and converting documents", "Shrinking files for email"],
+    pros: ["Clean, simple interface", "Covers many common PDF jobs"],
+    cons: ["Free use has daily limits", "Uploading private files to a web service carries some risk"],
+    alternatives: ["ilovepdf", "pdf2go"],
+  },
+  ilovepdf: {
+    overview:
+      "iLovePDF offers a set of web tools for common PDF jobs: merging, splitting, compressing, converting to and from Office formats, rotating pages and adding page numbers or watermarks. You upload a file, choose the tool and download the result. Free use has limits on file size and number of tasks, and paid plans raise them.",
+    bestFor: ["Merging and splitting PDFs", "Compressing large files", "Converting between PDF and Office formats"],
+    pros: ["Many tools in one place", "Simple step-by-step flow"],
+    cons: ["Free plan has size and task limits", "Not ideal for confidential documents"],
+    alternatives: ["smallpdf", "pdf2go"],
+  },
+  capcut: {
+    overview:
+      "CapCut is a video editor made for short-form and social media videos. It has templates, automatic captions, filters, transitions and music options, and works on phones and computers. A free version covers the basics, and paid plans add extra effects and cloud features. Check the current licence and export terms before using it for commercial work.",
+    bestFor: ["Short social videos", "Adding captions quickly", "Beginners learning video editing"],
+    pros: ["Easy to learn", "Many templates and effects"],
+    cons: ["Some features need a paid plan", "Less suited to long, complex projects"],
+    alternatives: ["davinci-resolve", "descript", "obs-studio"],
+  },
+  "obs-studio": {
+    overview:
+      "OBS Studio is free, open-source software for recording your screen and live streaming. You build scenes from sources such as your screen, a webcam and audio, then record to a file or stream to a platform. It is powerful but has a learning curve, and it is a common choice for tutorials, gameplay and webinars.",
+    bestFor: ["Screen recording", "Live streaming", "Tutorial and gameplay videos"],
+    pros: ["Completely free", "Highly configurable"],
+    cons: ["Interface can feel technical at first", "No built-in video editing"],
+    alternatives: ["capcut", "loom", "davinci-resolve"],
+  },
+  "davinci-resolve": {
+    overview:
+      "DaVinci Resolve is a professional video editor from Blackmagic Design that combines editing, colour grading, visual effects and audio in one program. The free version is already capable, and a paid Studio version adds extra tools and performance features. It needs a reasonably powerful computer and takes time to learn.",
+    bestFor: ["Colour grading and professional editing", "Longer video projects", "Creators who want to grow into advanced tools"],
+    pros: ["Strong free version", "Industry-grade colour tools"],
+    cons: ["Steep learning curve", "Needs a capable computer"],
+    alternatives: ["capcut", "obs-studio"],
+  },
+  descript: {
+    overview:
+      "Descript lets you edit audio and video by editing the written transcript. Delete a word from the text and it disappears from the recording. It also offers automatic transcription, filler-word removal and screen recording. It is popular with podcasters and people making talking-head videos. A free plan has limits, and paid plans add more transcription time and features.",
+    bestFor: ["Podcast editing", "Talking-head videos", "Cleaning up recordings quickly"],
+    pros: ["Text-based editing is fast to learn", "Built-in transcription"],
+    cons: ["Free plan has limits", "Less precise than a full audio editor for fine detail"],
+    alternatives: ["audacity", "capcut", "elevenlabs"],
+  },
+  quillbot: {
+    overview:
+      "QuillBot rewrites text in different tones and styles and also offers a summarizer, grammar checker and citation helper. Students and writers use it to rephrase awkward sentences or condense long passages. The free plan has word limits, and paid plans remove them. If you use it for school or work, follow the rules about original writing that apply to you.",
+    bestFor: ["Rephrasing awkward sentences", "Summarizing long passages", "Checking grammar"],
+    pros: ["Several writing tools in one", "Free plan available"],
+    cons: ["Free plan has word limits", "Rewrites can change your meaning, so review them"],
+    alternatives: ["grammarly", "deepl", "chatgpt"],
+  },
+  deepl: {
+    overview:
+      "DeepL is a translation service that many people find produces more natural-sounding text than other translators. You can paste text, upload documents or use the apps, and a writing assistant suggests improvements for supported languages. A free tier has limits on length, and paid plans add higher limits and more document features. Check how DeepL handles confidential text before translating sensitive material.",
+    bestFor: ["Translating emails and documents", "Polishing text in another language", "Everyday translation"],
+    pros: ["Natural-sounding results", "Handles documents as well as text"],
+    cons: ["Free tier has limits", "Fewer languages than some competitors"],
+    alternatives: ["google-gemini", "quillbot", "grammarly"],
+  },
+  "github-copilot": {
+    overview:
+      "GitHub Copilot is an AI coding assistant that works inside editors such as Visual Studio Code. It suggests lines and whole functions as you type and has a chat panel for questions about your code. GitHub offers a limited free tier, with paid plans for heavier use. Treat suggestions like code from a stranger: read and test them before using them.",
+    bestFor: ["Autocomplete while coding", "Explaining unfamiliar code", "Writing tests and boilerplate"],
+    pros: ["Works inside popular editors", "Large developer community"],
+    cons: ["Suggestions can be wrong or insecure", "Heavier use needs a paid plan"],
+    alternatives: ["cursor", "visual-studio-code", "claude"],
+  },
+  "visual-studio-code": {
+    overview:
+      "Visual Studio Code is a free code editor from Microsoft for Windows, macOS and Linux. It supports almost any programming language through extensions and includes a terminal, debugger and Git tools. Because it is light and customizable, it is one of the most widely used editors, and many AI coding tools are built on or integrate with it.",
+    bestFor: ["Web development", "Beginners learning to code", "Almost any language through extensions"],
+    pros: ["Free and open to extension", "Huge extension library"],
+    cons: ["Needs setup for each language", "Extensions can slow it down"],
+    alternatives: ["cursor", "github-copilot", "replit"],
+  },
+  replit: {
+    overview:
+      "Replit is an online coding environment. You can write code, run it and host small projects from a browser tab, with no local setup. It supports many languages and has templates, collaboration and AI features. It is a good fit for learning, quick experiments and sharing projects. Free use is limited, and paid plans add resources.",
+    bestFor: ["Learning to code", "Quick prototypes", "Sharing small projects"],
+    pros: ["No installation", "Easy to share and collaborate"],
+    cons: ["Free resources are limited", "Large projects may outgrow it"],
+    alternatives: ["visual-studio-code", "cursor", "v0-by-vercel"],
+  },
+  "google-search-console": {
+    overview:
+      "Google Search Console is a free tool from Google that shows how your website performs in search. It reports which queries bring visitors, which pages are indexed and what errors Google found, and lets you submit a sitemap. Any site owner who cares about search traffic should set it up. It does not suggest keywords the way paid SEO suites do.",
+    bestFor: ["Checking if your pages are indexed", "Seeing which searches lead to your site", "Submitting sitemaps"],
+    pros: ["Free and from Google itself", "Shows real search data for your site"],
+    cons: ["Only works for sites you own", "Limited keyword research features"],
+    alternatives: ["semrush", "ahrefs", "ubersuggest"],
+  },
+  ubersuggest: {
+    overview:
+      "Ubersuggest is an SEO tool for keyword ideas, site audits and basic competitor research. It aims to be approachable for small site owners and bloggers, with a limited number of free searches per day and paid plans for more. It is lighter than the large SEO suites, so treat its numbers as estimates.",
+    bestFor: ["Small sites and blogs", "Finding keyword ideas", "Basic site audits"],
+    pros: ["Beginner-friendly", "Free searches available"],
+    cons: ["Free use is limited", "Data is less deep than bigger suites"],
+    alternatives: ["semrush", "ahrefs", "google-search-console"],
+  },
+  buffer: {
+    overview:
+      "Buffer helps you plan and schedule social media posts across several networks from one dashboard. You can queue posts, see a calendar of what is going out and view basic analytics. A free plan covers a small number of channels, and paid plans add more channels and features. It suits individuals and small teams who want a simple publishing routine.",
+    bestFor: ["Scheduling social posts", "Small teams and creators", "Keeping a posting calendar"],
+    pros: ["Simple and easy to learn", "Free plan for a few channels"],
+    cons: ["Free plan limits channels and scheduled posts", "Not a full social listening suite"],
+    alternatives: ["hubspot", "canva", "mailchimp"],
+  },
+  hubspot: {
+    overview:
+      "HubSpot is a CRM and marketing platform. It stores contacts, tracks deals and offers forms, email campaigns and reports. A free starter tier covers core CRM features, and paid hubs add automation and advanced reporting. It is well suited to small businesses that want sales and marketing information in one place, but costs can rise quickly as you add features.",
+    bestFor: ["Small business CRM", "Collecting leads with forms", "Email marketing"],
+    pros: ["Generous free starter tier", "Many tools in one platform"],
+    cons: ["Paid tiers get expensive", "Can feel complex for a solo user"],
+    alternatives: ["mailchimp", "buffer", "notion"],
+  },
+  trello: {
+    overview:
+      "Trello organizes work as cards on boards with lists, a visual system known as kanban. You drag cards from column to column as tasks progress. It is easy to understand, which makes it popular for small projects, personal planning and simple team workflows. A free plan covers basics, and paid plans add views, automation and admin controls.",
+    bestFor: ["Simple project boards", "Personal planning", "Small team workflows"],
+    pros: ["Very easy to learn", "Visual and flexible"],
+    cons: ["Less suited to complex projects", "Advanced features need a paid plan"],
+    alternatives: ["notion", "linear", "todoist"],
+  },
+  todoist: {
+    overview:
+      "Todoist is a to-do list and task manager. You add tasks with due dates, group them into projects, label and prioritize them and set recurring reminders. It syncs across phone, web and desktop. The free plan covers personal use with some limits, and paid plans add reminders, more projects and extra views.",
+    bestFor: ["Personal task lists", "Recurring reminders", "Keeping work and home tasks in one place"],
+    pros: ["Clean, quick task entry", "Syncs across devices"],
+    cons: ["Some helpful features are paid", "Not built for team project management"],
+    alternatives: ["trello", "notion", "linear"],
+  },
 };

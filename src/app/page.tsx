@@ -1,13 +1,47 @@
 import SearchBar from "@/components/SearchBar";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+import Link from "next/link";
+import { SITE_URL } from "@/data/site";
 import ToolCard from "@/components/ToolCard";
 import CategoryCard from "@/components/CategoryCard";
 import StatsSection from "@/components/StatsSection";
 import toolsData from "@/data/tools.json";
+import { collections } from "@/data/collections";
 import { Tool, Category } from "@/types";
 
+const faqs = [
+  {
+    q: "What is FindMyTool?",
+    a: "FindMyTool is an independent directory of online tools. Every listing has an overview, a best-for list, pros, cons and alternatives so you can compare options before you sign up.",
+  },
+  {
+    q: "How are tools chosen and reviewed?",
+    a: "Tools are added when they are useful or well regarded in their category. Each listing is written by hand from the official website and, where a free plan exists, from trying the product. Read the guide for details.",
+  },
+  {
+    q: "Are the tools free?",
+    a: "Some are, many have a free plan with limits, and some are paid only. Each card shows a Free, Free / Paid or Paid label. Plans change often, so confirm on the official site.",
+  },
+  {
+    q: "Do tools pay to be listed or get better scores?",
+    a: "No. Listings and editor scores are not for sale. The site may show ads, such as Google AdSense, but ads do not affect reviews.",
+  },
+  {
+    q: "What does the editor score mean?",
+    a: "It is a personal rating out of five by the site editor. It is an opinion, not a user vote or a lab test.",
+  },
+  {
+    q: "How do I suggest a tool or report a mistake?",
+    a: "Use the contact page. Send the tool name and website, or the page address and what needs fixing.",
+  },
+];
+
 export default function Home() {
+  const siteJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "FindMyTool",
+    url: SITE_URL,
+  };
   const tools: Tool[] = toolsData as Tool[];
 
   const categories: Category[] = [
@@ -85,11 +119,16 @@ export default function Home() {
 
   const trendingTools = [...tools].sort((a, b) => b.rating - a.rating).slice(0, 4);
   const shown = new Set(trendingTools.map((t) => t.id));
-  const featuredAITools = tools
-    .filter((t) => t.category === "AI Tools" && !shown.has(t.id))
-    .slice(0, 4);
-  featuredAITools.forEach((t) => shown.add(t.id));
-  const featuredTools = tools.filter((t) => !shown.has(t.id)).slice(0, 8);
+  const take = (list: Tool[], n: number) => {
+    const picked = list.filter((t) => !shown.has(t.id)).slice(0, n);
+    picked.forEach((t) => shown.add(t.id));
+    return picked;
+  };
+  const freeTools = take(tools.filter((t) => t.pricing === "Free"), 4);
+  const featuredAITools = take(tools.filter((t) => t.category === "AI Tools"), 4);
+  const recentTools = take([...tools].sort((a, b) => Number(b.id) - Number(a.id)), 8);
+
+  const popularSearches = ["ChatGPT", "Canva", "PDF", "Video editor", "SEO", "Notion", "Cursor"];
 
   // Category chips with emoji icons
   const categoryChips = [
@@ -107,9 +146,8 @@ export default function Home() {
 
   return (
     <div className="flex min-h-screen flex-col bg-white text-slate-900 selection:bg-blue-100 selection:text-blue-900">
-      <Header />
-
       <main className="flex-1">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }} />
         {/* ─── HERO ─────────────────────────────────────────────────────── */}
         <section
           className="relative overflow-hidden pb-20 pt-20 sm:pb-28 sm:pt-28"
@@ -152,16 +190,28 @@ export default function Home() {
               {/* Colorful Category Chips with icons */}
               <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
                 {categoryChips.map((chip) => (
-                  <a
+                  <Link
                     key={chip.slug}
-                    href="#categories"
+                    href={`/category/${chip.slug}`}
                     className="inline-flex items-center gap-1.5 rounded-full border border-slate-200/70 bg-white/80 px-3.5 py-1.5 text-[11px] font-semibold text-slate-600 shadow-sm backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 hover:shadow-md"
                   >
                     <span>{chip.icon}</span>
                     {chip.name}
-                  </a>
+                  </Link>
                 ))}
               </div>
+
+            <p className="mt-6 text-sm text-slate-500">
+              Popular searches:{" "}
+              {popularSearches.map((term, i) => (
+                <span key={term}>
+                  <Link href={`/search?q=${encodeURIComponent(term)}`} className="font-medium text-blue-600 hover:underline">
+                    {term}
+                  </Link>
+                  {i < popularSearches.length - 1 ? ", " : ""}
+                </span>
+              ))}
+            </p>
 
             {/* Animated Stats */}
             <StatsSection toolCount={tools.length} categoryCount={categories.length} />
@@ -251,36 +301,93 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ─── FEATURED DIRECTORY ──────────────────────────────────────── */}
-        <section
-          id="featured"
-          className="border-t border-slate-100 bg-gradient-to-b from-slate-50/60 to-white py-16"
-        >
+        {/* ─── FIND BY GOAL ────────────────────────────────────────────── */}
+        <section id="goals" className="border-t border-slate-100 bg-gradient-to-b from-slate-50/60 to-white py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="mb-8 flex flex-col gap-1 md:flex-row md:items-end md:justify-between">
-              <div>
-                <div className="mb-2 inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-600">
-                  ⭐ Editor&apos;s Picks
-                </div>
-                <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
-                  Featured Directory
-                </h2>
-                <p className="mt-1 text-sm text-slate-500 sm:text-base">
-                  Tools picked by the editor, each with its own review page.
-                </p>
+            <div className="mb-8 flex flex-col gap-1">
+              <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">Find tools by goal</h2>
+              <p className="text-sm text-slate-500 sm:text-base">Short, curated lists for the way you work.</p>
+            </div>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {collections.map((c) => (
+                <Link
+                  key={c.slug}
+                  href={`/best/${c.slug}`}
+                  className="group flex items-start gap-4 rounded-2xl border border-slate-100 bg-white p-5 shadow-sm transition-all hover:-translate-y-1 hover:border-blue-100 hover:shadow-md"
+                >
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-2xl">{c.icon}</span>
+                  <span>
+                    <span className="block text-base font-bold text-slate-900 group-hover:text-blue-600">{c.title.replace("Best Tools for ", "")}</span>
+                    <span className="mt-1 block text-sm leading-relaxed text-slate-500">{c.blurb}</span>
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ─── FREE TOOLS ──────────────────────────────────────────────── */}
+        <section className="py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="mb-8 flex flex-col gap-1">
+              <div className="mb-2 inline-flex w-fit items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-600">
+                Free
               </div>
-              <a
-                href="#categories"
-                className="text-sm font-semibold text-blue-600 hover:text-blue-700 transition-colors"
-              >
-                See full directory →
-              </a>
+              <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">Completely free tools</h2>
+              <p className="text-sm text-slate-500 sm:text-base">No paid plan needed for the core product.</p>
             </div>
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {featuredTools.map((tool) => (
+              {freeTools.map((tool) => (
                 <ToolCard key={tool.id} tool={tool} />
               ))}
             </div>
+          </div>
+        </section>
+
+        {/* ─── RECENTLY ADDED ──────────────────────────────────────────── */}
+        <section id="featured" className="border-t border-slate-100 bg-gradient-to-b from-slate-50/60 to-white py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="mb-8 flex flex-col gap-1">
+              <div className="mb-2 inline-flex w-fit items-center gap-2 rounded-full bg-orange-50 px-3 py-1 text-xs font-bold text-orange-600">
+                New
+              </div>
+              <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">Recently added</h2>
+              <p className="text-sm text-slate-500 sm:text-base">The newest reviews in the directory.</p>
+            </div>
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {recentTools.map((tool) => (
+                <ToolCard key={tool.id} tool={tool} />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <div className="pb-4 text-center">
+          <Link href="/tools" className="inline-block rounded-xl bg-slate-900 px-6 py-3 text-sm font-bold text-white transition hover:bg-slate-700">
+            Browse all {tools.length} tools
+          </Link>
+        </div>
+
+        {/* ─── HOW IT WORKS ────────────────────────────────────────────── */}
+        <section className="py-16">
+          <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+            <h2 className="text-center text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">How FindMyTool works</h2>
+            <div className="mt-10 grid gap-6 sm:grid-cols-3">
+              {[
+                { n: "1", t: "Search or browse", d: "Type what you need or pick a category or goal." },
+                { n: "2", t: "Compare options", d: "Read the overview, pros, cons and alternatives on each tool page." },
+                { n: "3", t: "Visit the official site", d: "Confirm current plans and prices, then sign up with confidence." },
+              ].map((step) => (
+                <div key={step.n} className="rounded-2xl border border-slate-100 bg-white p-6 text-center shadow-sm">
+                  <span className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-blue-600 text-sm font-bold text-white">{step.n}</span>
+                  <h3 className="mt-4 font-bold text-slate-900">{step.t}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-500">{step.d}</p>
+                </div>
+              ))}
+            </div>
+            <p className="mt-8 text-center text-sm text-slate-500">
+              New to this? Read the <Link href="/guide" className="font-semibold text-blue-600 hover:underline">guide to choosing the right tool</Link>.
+            </p>
           </div>
         </section>
 
@@ -334,9 +441,42 @@ export default function Home() {
             </div>
           </div>
         </section>
-      </main>
 
-      <Footer />
+        {/* ─── FAQ ─────────────────────────────────────────────────────── */}
+        <section id="faq" className="border-t border-slate-100 bg-slate-50/60 py-16">
+          <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+            <h2 className="text-center text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">Frequently asked questions</h2>
+            <div className="mt-8 space-y-3">
+              {faqs.map((f) => (
+                <details key={f.q} className="group rounded-xl border border-slate-200 bg-white p-5">
+                  <summary className="cursor-pointer list-none font-semibold text-slate-900 marker:hidden">
+                    {f.q}
+                  </summary>
+                  <p className="mt-3 text-sm leading-relaxed text-slate-600">{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ─── SUGGEST A TOOL ──────────────────────────────────────────── */}
+        <section className="py-16">
+          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+            <div className="rounded-3xl bg-gradient-to-r from-blue-600 to-indigo-600 px-6 py-12 text-center text-white sm:px-12">
+              <h2 className="text-2xl font-extrabold sm:text-3xl">Missing a tool?</h2>
+              <p className="mx-auto mt-3 max-w-xl text-blue-100">
+                Tell us which tool you would like reviewed. We add new listings regularly.
+              </p>
+              <Link
+                href="/contact#suggest"
+                className="mt-6 inline-block rounded-xl bg-white px-6 py-3 text-sm font-bold text-blue-700 transition hover:bg-blue-50"
+              >
+                Suggest a tool
+              </Link>
+            </div>
+          </div>
+        </section>
+      </main>
     </div>
   );
 }
