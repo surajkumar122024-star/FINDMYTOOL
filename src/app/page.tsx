@@ -174,7 +174,7 @@ export default function Home() {
 
             {/* Headline */}
             <h1 className="mt-7 text-[2.6rem] font-extrabold leading-[1.1] tracking-tight text-slate-900 sm:text-6xl lg:text-7xl">
-              Discover the Best{" "}
+              Find the Right{" "}
               <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 bg-clip-text text-transparent">
                 AI &amp; Online Tools
               </span>
@@ -260,12 +260,12 @@ export default function Home() {
                   Well-known tools, picked by the editor.
                 </p>
               </div>
-              <a
-                href="#categories"
+              <Link
+                href="/tools"
                 className="text-sm font-semibold text-blue-600 hover:text-blue-700 transition-colors"
               >
                 View all tools →
-              </a>
+              </Link>
             </div>
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {trendingTools.map((tool) => (
@@ -290,12 +290,12 @@ export default function Home() {
                   AI assistants and generators in the directory.
                 </p>
               </div>
-              <a
-                href="#categories"
+              <Link
+                href="/category/ai-tools"
                 className="text-sm font-semibold text-blue-600 hover:text-blue-700 transition-colors"
               >
                 Browse AI tools →
-              </a>
+              </Link>
             </div>
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {featuredAITools.map((tool) => (
