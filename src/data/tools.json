@@ -5,7 +5,7 @@
     "name": "ChatGPT",
     "category": "AI Tools",
     "pricing": "Free / Paid",
-    "shortDescription": "The world's leading conversational AI assistant for writing, coding, analysis, and creative brainstorming.",
+    "shortDescription": "AI chat assistant from OpenAI for writing, coding help, analysis and brainstorming.",
     "website": "https://chatgpt.com",
     "tags": [
       "AI Assistant",
@@ -22,7 +22,7 @@
     "name": "Midjourney",
     "category": "AI Tools",
     "pricing": "Paid",
-    "shortDescription": "State-of-the-art text-to-image generative AI model that produces beautiful, high-fidelity artistic outputs.",
+    "shortDescription": "AI image generator that creates images from text prompts, available by subscription.",
     "website": "https://midjourney.com",
     "tags": [
       "AI Art",
@@ -39,7 +39,7 @@
     "name": "v0 by Vercel",
     "category": "Coding Tools",
     "pricing": "Free / Paid",
-    "shortDescription": "Generative UI system by Vercel that converts natural language prompts into production-ready React and Tailwind components.",
+    "shortDescription": "Vercel tool that generates React and Tailwind interface code from a text description.",
     "website": "https://v0.dev",
     "tags": [
       "Generative UI",
@@ -54,7 +54,7 @@
     "name": "PDF2Go",
     "category": "PDF Tools",
     "pricing": "Free / Paid",
-    "shortDescription": "Versatile online PDF editor that allows you to edit, convert, split, merge, compress, and secure PDF files in your browser.",
+    "shortDescription": "Browser-based PDF tools for editing, converting, splitting, merging and compressing files.",
     "website": "https://pdf2go.com",
     "tags": [
       "PDF Editor",
@@ -69,7 +69,7 @@
     "name": "TinyPNG",
     "category": "Image Tools",
     "pricing": "Free / Paid",
-    "shortDescription": "Smart WEBP, PNG, and JPEG compression tool that optimizes image file sizes while maintaining high visual quality.",
+    "shortDescription": "Online image compressor for PNG, JPEG and WebP files that reduces file size.",
     "website": "https://tinypng.com",
     "tags": [
       "Compression",
@@ -84,7 +84,7 @@
     "name": "Loom",
     "category": "Video Tools",
     "pricing": "Free / Paid",
-    "shortDescription": "Asynchronous video messaging tool that lets you record your screen, camera, and voice for immediate sharing.",
+    "shortDescription": "Screen, camera and voice recorder that gives you a shareable link for async video messages.",
     "website": "https://loom.com",
     "tags": [
       "Screen Recorder",
@@ -99,7 +99,7 @@
     "name": "ElevenLabs",
     "category": "Audio Tools",
     "pricing": "Free / Paid",
-    "shortDescription": "Advanced generative AI audio platform that produces realistic, emotional text-to-speech and voice cloning.",
+    "shortDescription": "AI text-to-speech and voice tools for narration and voiceovers in many languages.",
     "website": "https://elevenlabs.io",
     "tags": [
       "Text to Speech",
@@ -114,7 +114,7 @@
     "name": "Jasper",
     "category": "Writing Tools",
     "pricing": "Paid",
-    "shortDescription": "Enterprise AI copilot for marketing teams that accelerates blog, social media, copy, and email generation.",
+    "shortDescription": "AI writing platform aimed at marketing teams, for blog, social, ad and email copy.",
     "website": "https://jasper.ai",
     "tags": [
       "AI Writer",
@@ -129,7 +129,7 @@
     "name": "Semrush",
     "category": "SEO Tools",
     "pricing": "Paid",
-    "shortDescription": "All-in-one digital marketing suite containing keyword research, rank tracking, link audits, and competitor analysis.",
+    "shortDescription": "SEO and marketing suite with keyword research, rank tracking, site audits and competitor analysis.",
     "website": "https://semrush.com",
     "tags": [
       "SEO",
@@ -144,7 +144,7 @@
     "name": "Mailchimp",
     "category": "Marketing Tools",
     "pricing": "Free / Paid",
-    "shortDescription": "Marketing automation and email marketing platform that manages subscriber lists and tracks campaign analytics.",
+    "shortDescription": "Email marketing platform for managing subscriber lists, sending campaigns and viewing basic reports.",
     "website": "https://mailchimp.com",
     "tags": [
       "Email Marketing",
@@ -159,7 +159,7 @@
     "name": "Notion",
     "category": "Productivity Tools",
     "pricing": "Free / Paid",
-    "shortDescription": "Flexible workspace for documentation, notes, tasks, databases, and general wiki structures.",
+    "shortDescription": "Workspace that combines notes, documents, task boards, databases and wikis.",
     "website": "https://notion.so",
     "tags": [
       "Note-taking",
@@ -174,7 +174,7 @@
     "name": "Figma",
     "category": "Image Tools",
     "pricing": "Free / Paid",
-    "shortDescription": "Collaborative interface design platform for UI/UX design, interactive prototyping, and design systems.",
+    "shortDescription": "Browser-based design tool for UI design, prototyping and shared design systems.",
     "website": "https://figma.com",
     "tags": [
       "UI/UX Design",
@@ -189,7 +189,7 @@
     "name": "Claude",
     "category": "AI Tools",
     "pricing": "Free / Paid",
-    "shortDescription": "Anthropic's safety-first language model with exceptional coding, logical reasoning, and long-context processing.",
+    "shortDescription": "AI chat assistant from Anthropic for writing, analysis, coding help and working with long documents.",
     "website": "https://claude.ai",
     "tags": [
       "AI Assistant",
@@ -204,7 +204,7 @@
     "name": "Canva",
     "category": "Image Tools",
     "pricing": "Free / Paid",
-    "shortDescription": "Online graphic design platform loaded with templates, illustrations, and simple drag-and-drop tools.",
+    "shortDescription": "Online design tool with templates and drag-and-drop editing for social posts, presentations and print.",
     "website": "https://canva.com",
     "tags": [
       "Graphic Design",
@@ -219,7 +219,7 @@
     "name": "Remove.bg",
     "category": "Image Tools",
     "pricing": "Free / Paid",
-    "shortDescription": "Specialized AI utility that automatically detects subject outlines and removes backgrounds from images instantly.",
+    "shortDescription": "Online tool that removes the background from an uploaded image.",
     "website": "https://remove.bg",
     "tags": [
       "Background Removal",
@@ -234,7 +234,7 @@
     "name": "Audacity",
     "category": "Audio Tools",
     "pricing": "Free",
-    "shortDescription": "Open-source audio editing and multitrack recording software that has powered creators for decades.",
+    "shortDescription": "Free, open-source audio recorder and editor for Windows, macOS and Linux.",
     "website": "https://audacityteam.org",
     "tags": [
       "Audio Editor",
@@ -249,7 +249,7 @@
     "name": "Grammarly",
     "category": "Writing Tools",
     "pricing": "Free / Paid",
-    "shortDescription": "AI-powered writing helper that checks spelling, corrects grammar errors, and suggests stylistic improvements.",
+    "shortDescription": "Writing assistant that checks spelling, grammar and clarity as you type.",
     "website": "https://grammarly.com",
     "tags": [
       "Grammar Check",
@@ -264,7 +264,7 @@
     "name": "Cursor",
     "category": "Coding Tools",
     "pricing": "Free / Paid",
-    "shortDescription": "The AI-first code editor that natively integrates AI suggestions, auto-completion, and conversational search.",
+    "shortDescription": "Code editor with built-in AI for code completion, chat and multi-file edits.",
     "website": "https://cursor.com",
     "tags": [
       "IDE",
@@ -279,7 +279,7 @@
     "name": "Ahrefs",
     "category": "SEO Tools",
     "pricing": "Paid",
-    "shortDescription": "Powerful SEO toolkit designed for backlink checks, domain authority auditing, and organic traffic estimation.",
+    "shortDescription": "SEO platform for backlink analysis, keyword research, site audits and rank tracking.",
     "website": "https://ahrefs.com",
     "tags": [
       "SEO Suite",
@@ -294,7 +294,7 @@
     "name": "Linear",
     "category": "Productivity Tools",
     "pricing": "Free / Paid",
-    "shortDescription": "Fast, keyboard-optimized issue and project tracker designed for modern software development cycles.",
+    "shortDescription": "Issue tracking and project planning tool for software teams.",
     "website": "https://linear.app",
     "tags": [
       "Project Management",
@@ -379,7 +379,7 @@
     "name": "CapCut",
     "category": "Video Tools",
     "pricing": "Free / Paid",
-    "shortDescription": "Easy video editor with templates, captions and effects for short-form and social video.",
+    "shortDescription": "Video editor with templates, captions and effects, used for short-form and social video.",
     "website": "https://capcut.com",
     "tags": [
       "Video Editor",
@@ -407,7 +407,7 @@
     "name": "DaVinci Resolve",
     "category": "Video Tools",
     "pricing": "Free / Paid",
-    "shortDescription": "Professional video editor with colour grading, audio and effects tools and a capable free version.",
+    "shortDescription": "Video editor from Blackmagic Design with editing, colour grading, effects and audio tools in one program.",
     "website": "https://www.blackmagicdesign.com/products/davinciresolve",
     "tags": [
       "Video Editor",
@@ -421,7 +421,7 @@
     "name": "Descript",
     "category": "Audio Tools",
     "pricing": "Free / Paid",
-    "shortDescription": "Edit audio and video by editing a text transcript, popular for podcasts and talking-head videos.",
+    "shortDescription": "Audio and video editor that lets you edit by changing a text transcript.",
     "website": "https://descript.com",
     "tags": [
       "Podcast",
@@ -449,7 +449,7 @@
     "name": "DeepL",
     "category": "Writing Tools",
     "pricing": "Free / Paid",
-    "shortDescription": "Translation service known for natural-sounding results, plus a writing assistant.",
+    "shortDescription": "Translation service for text and documents, with a writing assistant.",
     "website": "https://deepl.com",
     "tags": [
       "Translator",

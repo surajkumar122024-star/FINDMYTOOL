@@ -155,17 +155,17 @@ export const toolDetails: Record<string, ToolDetail> = {
   },
   ahrefs: {
     overview:
-      "Ahrefs is an SEO platform known for its backlink data. It also offers keyword research, rank tracking, site audits and tools for studying which pages bring competitors their traffic. It is a paid product, aimed at marketers, agencies and site owners who work on search rankings regularly. Beginners may find the amount of data overwhelming at first.",
+      "Ahrefs is an SEO platform that includes backlink analysis. It also offers keyword research, rank tracking, site audits and tools for studying which pages bring competitors their traffic. It is a paid product, aimed at marketers, agencies and site owners who work on search rankings regularly. Beginners may find the amount of data overwhelming at first.",
     bestFor: ["Backlink analysis", "Keyword and content research", "Competitor research"],
-    pros: ["Strong backlink index", "Clear reports"],
+    pros: ["Backlink analysis included", "Reports cover several SEO tasks"],
     cons: ["Paid only", "Can be expensive for hobby sites"],
     alternatives: ["semrush"],
   },
   linear: {
     overview:
-      "Linear is an issue tracker and project planning tool built for software teams. It is known for speed, keyboard shortcuts and a clean interface. Teams use it to track bugs and tasks, plan sprints and follow product roadmaps. A free plan exists for small teams, and paid plans add more members and features.",
+      "Linear is an issue tracker and project planning tool built for software teams. It has keyboard shortcuts and a minimal interface. Teams use it to track bugs and tasks, plan sprints and follow product roadmaps. A free plan exists for small teams, and paid plans add more members and features.",
     bestFor: ["Software teams", "Sprint and roadmap planning", "Bug tracking"],
-    pros: ["Fast, focused interface", "Good keyboard shortcuts"],
+    pros: ["Focused, minimal interface", "Good keyboard shortcuts"],
     cons: ["Built mainly for software teams", "Less flexible than all-in-one workspaces"],
     alternatives: ["notion"],
   },
@@ -227,9 +227,9 @@ export const toolDetails: Record<string, ToolDetail> = {
   },
   "davinci-resolve": {
     overview:
-      "DaVinci Resolve is a professional video editor from Blackmagic Design that combines editing, colour grading, visual effects and audio in one program. The free version is already capable, and a paid Studio version adds extra tools and performance features. It needs a reasonably powerful computer and takes time to learn.",
-    bestFor: ["Colour grading and professional editing", "Longer video projects", "Creators who want to grow into advanced tools"],
-    pros: ["Strong free version", "Industry-grade colour tools"],
+      "DaVinci Resolve is a video editor from Blackmagic Design that combines editing, colour grading, visual effects and audio in one program. The free version is already capable, and a paid Studio version adds extra tools and performance features. It needs a reasonably powerful computer and takes time to learn.",
+    bestFor: ["Colour grading and detailed editing", "Longer video projects", "Creators who want to grow into advanced tools"],
+    pros: ["Free version available", "Built-in colour grading tools"],
     cons: ["Steep learning curve", "Needs a capable computer"],
     alternatives: ["capcut", "obs-studio"],
   },
