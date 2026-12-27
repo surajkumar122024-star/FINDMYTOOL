@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     template: "%s | FindMyTool",
   },
   description:
-    "Browse reviewed online tools for AI, design, coding, video, audio, SEO and productivity, with pros, cons and alternatives for each.",
+    "Browse online tools for AI, design, coding, video, audio, SEO and productivity, with pros, cons and alternatives for each.",
   keywords: [
     "online tools directory",
     "best online tools",

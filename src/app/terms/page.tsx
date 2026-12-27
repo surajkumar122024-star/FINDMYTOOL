@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
-import { SITE_URL, CONTACT_EMAIL } from "@/data/site";
+import { CONTACT_ACTION, SITE_URL } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Terms & Conditions",
@@ -34,7 +34,7 @@ export default function TermsPage() {
         {
           heading: "Content and accuracy",
           paragraphs: [
-            "We work to keep listings accurate, but tool features, prices and policies change often and we cannot guarantee that information is complete or current. Always check the official website of a tool before signing up, paying or uploading data. Editor\u2019s scores and written opinions are personal views and not statements of fact.",
+            "We work to keep listings accurate, but tool features, prices and policies change often and we cannot guarantee that information is complete or current. Always check the official website of a tool before signing up, paying or uploading data. Written opinions are editorial views and not statements of fact.",
           ],
         },
         {
@@ -88,7 +88,7 @@ export default function TermsPage() {
         },
         {
           heading: "Contact",
-          paragraphs: [`Questions about these terms can be sent to ${CONTACT_EMAIL}.`],
+          paragraphs: [`For questions about these terms, ${CONTACT_ACTION}.`],
         },
       ]}
     />

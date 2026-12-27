@@ -6,7 +6,7 @@ import { SITE_URL } from "@/data/site";
 export const metadata: Metadata = {
   title: "How to choose the right online tool",
   description:
-    "A plain guide to choosing online tools: how to compare options, what Free and Paid labels mean, how FindMyTool reviews tools and what to watch out for.",
+    "A plain guide to choosing online tools: how to compare options, what Free and Paid labels mean, how FindMyTool researches tools and what to watch out for.",
   alternates: { canonical: `${SITE_URL}/guide` },
 };
 
@@ -90,10 +90,11 @@ export default function GuidePage() {
 
       <h2 className="mt-12 text-2xl font-bold text-slate-900">How we review a tool</h2>
       <p className="mt-4 leading-relaxed text-slate-600">
-        Each listing is written by hand from the tool&apos;s official website and, where there is a free plan, from
-        trying it. We look at what the tool does, who it suits, what you get for free, and where it falls short. The
-        number shown as the editor&apos;s score is a personal rating on a five-point scale. It is an opinion, not a
-        vote from users and not a lab test. Listings do not change because a company asks us to. For more, see the{" "}
+        Each listing is drafted from public information on the tool&apos;s official website and, for pricing, its
+        official pricing or help pages. We do not run lab tests, collect user votes or publish star ratings. When a
+        listing&apos;s pricing model has been compared with the official site, the tool page shows the month it was
+        checked. Listings cannot be bought, and tools cannot pay to change what we write. Read the full{" "}
+        <Link href="/methodology" className="text-indigo-600 underline">methodology</Link>, the{" "}
         <Link href="/about" className="text-indigo-600 underline">about page</Link> and the{" "}
         <Link href="/disclaimer" className="text-indigo-600 underline">disclaimer</Link>.
       </p>

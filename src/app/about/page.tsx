@@ -4,15 +4,15 @@ import { SITE_URL } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "About FindMyTool",
-  description: "What FindMyTool is, who runs it, how tools are reviewed and how the site is funded.",
+  description: "What FindMyTool is, who runs it, how tools are researched and how the site is funded.",
   alternates: { canonical: `${SITE_URL}/about` },
 };
 
 const principles = [
   { t: "Plain language", d: "Every listing explains what a tool does and who it suits without hype." },
-  { t: "Pros and cons", d: "We always include the downsides, such as limits on free plans." },
+  { t: "Pros and cons", d: "Every listing includes the downsides, such as limits on free plans." },
   { t: "Honest labels", d: "Free, Paid and Free / Paid labels, with a reminder to confirm on the official site." },
-  { t: "Independent", d: "Companies cannot pay to be listed or to change their score." },
+  { t: "Independent", d: "Companies cannot pay to be listed or to change what we write." },
 ];
 
 export default function AboutPage() {
@@ -26,8 +26,7 @@ export default function AboutPage() {
 
       <h2 className="mt-12 text-2xl font-bold text-slate-900">Who runs it</h2>
       <p className="mt-3 leading-relaxed">
-        FindMyTool is created and maintained by Suraj Kumar, who writes and edits the listings. It is a one-person
-        project, which is why the directory is small and grows steadily rather than listing thousands of tools.
+        FindMyTool is created and maintained by Suraj Kumar. The directory is deliberately small and grows gradually, so each listing can be checked rather than copied in bulk.
       </p>
 
       <h2 className="mt-12 text-2xl font-bold text-slate-900">What you will find</h2>
@@ -48,15 +47,16 @@ export default function AboutPage() {
 
       <h2 className="mt-12 text-2xl font-bold text-slate-900">How tools are chosen</h2>
       <p className="mt-3 leading-relaxed">
-        Tools are added when they are useful, well known or well regarded in their category. Each listing is written
-        from the official website and, where a free plan exists, from trying the product. Editor&apos;s scores are a
-        personal rating, not a user vote.
+        Tools are added when they are well known or useful in their category. Listings are drafted from public
+        information on each tool&apos;s official website and pricing page, and we do not run lab tests or publish
+        star ratings. Read the <Link href="/methodology" className="text-indigo-600 underline">methodology</Link> for
+        how pricing is checked and how corrections work.
       </p>
 
       <h2 className="mt-12 text-2xl font-bold text-slate-900">How the site is funded</h2>
       <p className="mt-3 leading-relaxed">
         The site may show advertising, including Google AdSense, to cover running costs. Ads are not part of the
-        reviews, and tools cannot buy a listing or a better score. Read the{" "}
+        content, and tools cannot buy a listing or change what we write. Read the{" "}
         <Link href="/disclaimer" className="text-indigo-600 underline">disclaimer</Link> and{" "}
         <Link href="/privacy" className="text-indigo-600 underline">privacy policy</Link> for details.
       </p>

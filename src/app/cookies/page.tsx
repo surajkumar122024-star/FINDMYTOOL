@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
-import { SITE_URL, CONTACT_EMAIL } from "@/data/site";
+import { CONTACT_ACTION, SITE_URL } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Cookie Policy",
@@ -65,7 +65,7 @@ export default function CookiePolicyPage() {
         },
         {
           heading: "Contact",
-          paragraphs: [`Questions about cookies can be sent to ${CONTACT_EMAIL}.`],
+          paragraphs: [`For questions about cookies, ${CONTACT_ACTION}.`],
         },
       ]}
     />

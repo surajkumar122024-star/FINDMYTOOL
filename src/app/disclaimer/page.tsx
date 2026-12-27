@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
-import { CONTACT_EMAIL, SITE_URL } from "@/data/site";
+import { CONTACT_ACTION, SITE_URL } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Disclaimer",
   description:
-    "Disclaimer about the accuracy of information, editor's scores, advertising and third-party tools listed on FindMyTool.",
+    "Disclaimer about the accuracy of information, editorial opinions, advertising and third-party tools listed on FindMyTool.",
   alternates: { canonical: `${SITE_URL}/disclaimer` },
 };
 
@@ -29,9 +29,9 @@ export default function DisclaimerPage() {
           ],
         },
         {
-          heading: "Editor\u2019s scores and opinions",
+          heading: "Editorial opinions and how listings are written",
           paragraphs: [
-            "Scores and written comments are the editor\u2019s personal opinions. They are not votes from users, independent lab results or guarantees of quality. Your experience with a tool may differ.",
+            "Pros, cons and best-for notes are editorial opinions based on public information, not test results, and the Site does not publish star ratings or scores. Some text is drafted with the help of AI writing tools, so errors are possible. Read the methodology page to see how listings are researched, and confirm important details on the official website.",
           ],
         },
         {
@@ -61,7 +61,7 @@ export default function DisclaimerPage() {
         {
           heading: "Corrections",
           paragraphs: [
-            `If you spot an error, an outdated price or a broken link, or you are a tool owner who wants a factual correction, email ${CONTACT_EMAIL}. We review such requests and fix factual mistakes, but we do not remove honest criticism or change scores on request.`,
+            `If you spot an error, an outdated price or a broken link, or you are a tool owner who wants a factual correction, ${CONTACT_ACTION}. We review such requests and fix factual mistakes, but we do not remove honest criticism or change scores on request.`,
           ],
         },
       ]}

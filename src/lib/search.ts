@@ -7,7 +7,6 @@ export type Tool = {
   name: string;
   category: string;
   pricing: string;
-  rating: number;
   shortDescription: string;
   website: string;
   tags: string[];

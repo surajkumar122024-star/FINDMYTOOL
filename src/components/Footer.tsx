@@ -1,7 +1,7 @@
 import Link from "next/link";
 import toolsData from "@/data/tools.json";
 import { collections } from "@/data/collections";
-import { CONTACT_EMAIL } from "@/data/site";
+import { CONTACT_EMAIL, HAS_CONTACT_EMAIL } from "@/data/site";
 import { Tool } from "@/types";
 
 const tools = toolsData as Tool[];
@@ -35,12 +35,14 @@ export default function Footer() {
               An independent directory of online tools. Each listing has an overview, pros, cons and alternatives,
               written to help you compare options before you sign up.
             </p>
-            <p className="text-sm text-zinc-500">
-              Email:{" "}
-              <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-blue-600 hover:text-blue-700">
-                {CONTACT_EMAIL}
-              </a>
-            </p>
+            {HAS_CONTACT_EMAIL && (
+              <p className="text-sm text-zinc-500">
+                Email:{" "}
+                <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-blue-600 hover:text-blue-700">
+                  {CONTACT_EMAIL}
+                </a>
+              </p>
+            )}
           </div>
 
           {/* Column 2: tools */}
@@ -82,6 +84,7 @@ export default function Footer() {
             <ul className="space-y-2.5">
               <li><Link href="/about" className={linkClass}>About Us</Link></li>
               <li><Link href="/contact" className={linkClass}>Contact Us</Link></li>
+              <li><Link href="/methodology" className={linkClass}>Methodology</Link></li>
               <li><Link href="/guide" className={linkClass}>How to choose a tool</Link></li>
               <li><Link href="/contact#suggest" className={linkClass}>Suggest a tool</Link></li>
             </ul>
@@ -106,7 +109,7 @@ export default function Footer() {
           </p>
           <p>
             FindMyTool is not affiliated with the tools it lists. All product names, logos and trademarks belong to
-            their respective owners and are used only for identification. Scores are the editor&apos;s own opinion.
+            their respective owners and are used only for identification. Descriptions are editorial and may contain errors.
             Prices and features change, so confirm details on each tool&apos;s official website. This site may show
             advertising, including Google AdSense.
           </p>

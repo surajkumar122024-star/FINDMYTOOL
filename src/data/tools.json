@@ -5,7 +5,6 @@
     "name": "ChatGPT",
     "category": "AI Tools",
     "pricing": "Free / Paid",
-    "rating": 4.8,
     "shortDescription": "The world's leading conversational AI assistant for writing, coding, analysis, and creative brainstorming.",
     "website": "https://chatgpt.com",
     "tags": [
@@ -13,7 +12,9 @@
       "Chatbot",
       "LLM",
       "OpenAI"
-    ]
+    ],
+    "pricingChecked": "December 2026",
+    "pricingNote": "The official pricing page lists a free plan and several paid tiers (including Go, Plus, Pro and business plans). Paid plans change often, so check the page for current prices and limits."
   },
   {
     "id": "2",
@@ -21,7 +22,6 @@
     "name": "Midjourney",
     "category": "AI Tools",
     "pricing": "Paid",
-    "rating": 4.7,
     "shortDescription": "State-of-the-art text-to-image generative AI model that produces beautiful, high-fidelity artistic outputs.",
     "website": "https://midjourney.com",
     "tags": [
@@ -29,7 +29,9 @@
       "Generative AI",
       "Image Creator",
       "Design"
-    ]
+    ],
+    "pricingChecked": "December 2026",
+    "pricingNote": "Subscription plans only. Midjourney's help center says no free trial is available on its website or Discord, and that a limited trial is offered in its niji journey mobile app."
   },
   {
     "id": "3",
@@ -37,7 +39,6 @@
     "name": "v0 by Vercel",
     "category": "Coding Tools",
     "pricing": "Free / Paid",
-    "rating": 4.9,
     "shortDescription": "Generative UI system by Vercel that converts natural language prompts into production-ready React and Tailwind components.",
     "website": "https://v0.dev",
     "tags": [
@@ -53,7 +54,6 @@
     "name": "PDF2Go",
     "category": "PDF Tools",
     "pricing": "Free / Paid",
-    "rating": 4.3,
     "shortDescription": "Versatile online PDF editor that allows you to edit, convert, split, merge, compress, and secure PDF files in your browser.",
     "website": "https://pdf2go.com",
     "tags": [
@@ -69,7 +69,6 @@
     "name": "TinyPNG",
     "category": "Image Tools",
     "pricing": "Free / Paid",
-    "rating": 4.6,
     "shortDescription": "Smart WEBP, PNG, and JPEG compression tool that optimizes image file sizes while maintaining high visual quality.",
     "website": "https://tinypng.com",
     "tags": [
@@ -85,7 +84,6 @@
     "name": "Loom",
     "category": "Video Tools",
     "pricing": "Free / Paid",
-    "rating": 4.5,
     "shortDescription": "Asynchronous video messaging tool that lets you record your screen, camera, and voice for immediate sharing.",
     "website": "https://loom.com",
     "tags": [
@@ -101,7 +99,6 @@
     "name": "ElevenLabs",
     "category": "Audio Tools",
     "pricing": "Free / Paid",
-    "rating": 4.8,
     "shortDescription": "Advanced generative AI audio platform that produces realistic, emotional text-to-speech and voice cloning.",
     "website": "https://elevenlabs.io",
     "tags": [
@@ -117,7 +114,6 @@
     "name": "Jasper",
     "category": "Writing Tools",
     "pricing": "Paid",
-    "rating": 4.4,
     "shortDescription": "Enterprise AI copilot for marketing teams that accelerates blog, social media, copy, and email generation.",
     "website": "https://jasper.ai",
     "tags": [
@@ -133,7 +129,6 @@
     "name": "Semrush",
     "category": "SEO Tools",
     "pricing": "Paid",
-    "rating": 4.6,
     "shortDescription": "All-in-one digital marketing suite containing keyword research, rank tracking, link audits, and competitor analysis.",
     "website": "https://semrush.com",
     "tags": [
@@ -149,7 +144,6 @@
     "name": "Mailchimp",
     "category": "Marketing Tools",
     "pricing": "Free / Paid",
-    "rating": 4.2,
     "shortDescription": "Marketing automation and email marketing platform that manages subscriber lists and tracks campaign analytics.",
     "website": "https://mailchimp.com",
     "tags": [
@@ -165,7 +159,6 @@
     "name": "Notion",
     "category": "Productivity Tools",
     "pricing": "Free / Paid",
-    "rating": 4.7,
     "shortDescription": "Flexible workspace for documentation, notes, tasks, databases, and general wiki structures.",
     "website": "https://notion.so",
     "tags": [
@@ -181,7 +174,6 @@
     "name": "Figma",
     "category": "Image Tools",
     "pricing": "Free / Paid",
-    "rating": 4.9,
     "shortDescription": "Collaborative interface design platform for UI/UX design, interactive prototyping, and design systems.",
     "website": "https://figma.com",
     "tags": [
@@ -197,7 +189,6 @@
     "name": "Claude",
     "category": "AI Tools",
     "pricing": "Free / Paid",
-    "rating": 4.9,
     "shortDescription": "Anthropic's safety-first language model with exceptional coding, logical reasoning, and long-context processing.",
     "website": "https://claude.ai",
     "tags": [
@@ -213,7 +204,6 @@
     "name": "Canva",
     "category": "Image Tools",
     "pricing": "Free / Paid",
-    "rating": 4.7,
     "shortDescription": "Online graphic design platform loaded with templates, illustrations, and simple drag-and-drop tools.",
     "website": "https://canva.com",
     "tags": [
@@ -229,7 +219,6 @@
     "name": "Remove.bg",
     "category": "Image Tools",
     "pricing": "Free / Paid",
-    "rating": 4.6,
     "shortDescription": "Specialized AI utility that automatically detects subject outlines and removes backgrounds from images instantly.",
     "website": "https://remove.bg",
     "tags": [
@@ -245,7 +234,6 @@
     "name": "Audacity",
     "category": "Audio Tools",
     "pricing": "Free",
-    "rating": 4.5,
     "shortDescription": "Open-source audio editing and multitrack recording software that has powered creators for decades.",
     "website": "https://audacityteam.org",
     "tags": [
@@ -261,7 +249,6 @@
     "name": "Grammarly",
     "category": "Writing Tools",
     "pricing": "Free / Paid",
-    "rating": 4.5,
     "shortDescription": "AI-powered writing helper that checks spelling, corrects grammar errors, and suggests stylistic improvements.",
     "website": "https://grammarly.com",
     "tags": [
@@ -277,7 +264,6 @@
     "name": "Cursor",
     "category": "Coding Tools",
     "pricing": "Free / Paid",
-    "rating": 4.9,
     "shortDescription": "The AI-first code editor that natively integrates AI suggestions, auto-completion, and conversational search.",
     "website": "https://cursor.com",
     "tags": [
@@ -293,7 +279,6 @@
     "name": "Ahrefs",
     "category": "SEO Tools",
     "pricing": "Paid",
-    "rating": 4.7,
     "shortDescription": "Powerful SEO toolkit designed for backlink checks, domain authority auditing, and organic traffic estimation.",
     "website": "https://ahrefs.com",
     "tags": [
@@ -309,7 +294,6 @@
     "name": "Linear",
     "category": "Productivity Tools",
     "pricing": "Free / Paid",
-    "rating": 4.8,
     "shortDescription": "Fast, keyboard-optimized issue and project tracker designed for modern software development cycles.",
     "website": "https://linear.app",
     "tags": [
@@ -325,7 +309,6 @@
     "name": "Perplexity",
     "category": "AI Tools",
     "pricing": "Free / Paid",
-    "rating": 4.6,
     "shortDescription": "AI answer engine that searches the web and cites its sources in each reply.",
     "website": "https://perplexity.ai",
     "tags": [
@@ -340,7 +323,6 @@
     "name": "Google Gemini",
     "category": "AI Tools",
     "pricing": "Free / Paid",
-    "rating": 4.5,
     "shortDescription": "Google's AI assistant for writing, research, coding help and working with Google apps.",
     "website": "https://gemini.google.com",
     "tags": [
@@ -355,7 +337,6 @@
     "name": "Photopea",
     "category": "Image Tools",
     "pricing": "Free / Paid",
-    "rating": 4.4,
     "shortDescription": "Browser-based image editor that opens PSD, XCF, Sketch and other layered file formats.",
     "website": "https://photopea.com",
     "tags": [
@@ -370,7 +351,6 @@
     "name": "Smallpdf",
     "category": "PDF Tools",
     "pricing": "Free / Paid",
-    "rating": 4.4,
     "shortDescription": "Online PDF toolkit for compressing, converting, merging, signing and editing documents.",
     "website": "https://smallpdf.com",
     "tags": [
@@ -385,7 +365,6 @@
     "name": "iLovePDF",
     "category": "PDF Tools",
     "pricing": "Free / Paid",
-    "rating": 4.4,
     "shortDescription": "Free-to-start web tools to merge, split, compress and convert PDF files.",
     "website": "https://ilovepdf.com",
     "tags": [
@@ -400,7 +379,6 @@
     "name": "CapCut",
     "category": "Video Tools",
     "pricing": "Free / Paid",
-    "rating": 4.5,
     "shortDescription": "Easy video editor with templates, captions and effects for short-form and social video.",
     "website": "https://capcut.com",
     "tags": [
@@ -415,7 +393,6 @@
     "name": "OBS Studio",
     "category": "Video Tools",
     "pricing": "Free",
-    "rating": 4.7,
     "shortDescription": "Free, open-source software for recording your screen and live streaming.",
     "website": "https://obsproject.com",
     "tags": [
@@ -430,7 +407,6 @@
     "name": "DaVinci Resolve",
     "category": "Video Tools",
     "pricing": "Free / Paid",
-    "rating": 4.7,
     "shortDescription": "Professional video editor with colour grading, audio and effects tools and a capable free version.",
     "website": "https://www.blackmagicdesign.com/products/davinciresolve",
     "tags": [
@@ -445,7 +421,6 @@
     "name": "Descript",
     "category": "Audio Tools",
     "pricing": "Free / Paid",
-    "rating": 4.4,
     "shortDescription": "Edit audio and video by editing a text transcript, popular for podcasts and talking-head videos.",
     "website": "https://descript.com",
     "tags": [
@@ -460,7 +435,6 @@
     "name": "QuillBot",
     "category": "Writing Tools",
     "pricing": "Free / Paid",
-    "rating": 4.3,
     "shortDescription": "Paraphrasing, summarizing and grammar tool for rewriting text in different styles.",
     "website": "https://quillbot.com",
     "tags": [
@@ -475,7 +449,6 @@
     "name": "DeepL",
     "category": "Writing Tools",
     "pricing": "Free / Paid",
-    "rating": 4.7,
     "shortDescription": "Translation service known for natural-sounding results, plus a writing assistant.",
     "website": "https://deepl.com",
     "tags": [
@@ -490,7 +463,6 @@
     "name": "GitHub Copilot",
     "category": "Coding Tools",
     "pricing": "Free / Paid",
-    "rating": 4.5,
     "shortDescription": "AI pair programmer that suggests code and answers questions inside your editor.",
     "website": "https://github.com/features/copilot",
     "tags": [
@@ -505,7 +477,6 @@
     "name": "Visual Studio Code",
     "category": "Coding Tools",
     "pricing": "Free",
-    "rating": 4.8,
     "shortDescription": "Free, extensible code editor from Microsoft that runs on Windows, macOS and Linux.",
     "website": "https://code.visualstudio.com",
     "tags": [
@@ -520,7 +491,6 @@
     "name": "Replit",
     "category": "Coding Tools",
     "pricing": "Free / Paid",
-    "rating": 4.3,
     "shortDescription": "Online coding environment where you can write, run and host projects from the browser.",
     "website": "https://replit.com",
     "tags": [
@@ -535,7 +505,6 @@
     "name": "Google Search Console",
     "category": "SEO Tools",
     "pricing": "Free",
-    "rating": 4.8,
     "shortDescription": "Free Google tool showing how your site appears in search, with indexing and performance reports.",
     "website": "https://search.google.com/search-console",
     "tags": [
@@ -550,7 +519,6 @@
     "name": "Ubersuggest",
     "category": "SEO Tools",
     "pricing": "Free / Paid",
-    "rating": 4.1,
     "shortDescription": "Keyword research and site audit tool with a limited free tier for small sites.",
     "website": "https://neilpatel.com/ubersuggest",
     "tags": [
@@ -565,7 +533,6 @@
     "name": "Buffer",
     "category": "Marketing Tools",
     "pricing": "Free / Paid",
-    "rating": 4.4,
     "shortDescription": "Social media scheduling and analytics tool for planning posts across several networks.",
     "website": "https://buffer.com",
     "tags": [
@@ -580,7 +547,6 @@
     "name": "HubSpot",
     "category": "Marketing Tools",
     "pricing": "Free / Paid",
-    "rating": 4.5,
     "shortDescription": "CRM and marketing platform with a free starter tier for contacts, forms and email.",
     "website": "https://hubspot.com",
     "tags": [
@@ -595,7 +561,6 @@
     "name": "Trello",
     "category": "Productivity Tools",
     "pricing": "Free / Paid",
-    "rating": 4.4,
     "shortDescription": "Card-based kanban boards for organizing tasks and projects with a team or on your own.",
     "website": "https://trello.com",
     "tags": [
@@ -610,7 +575,6 @@
     "name": "Todoist",
     "category": "Productivity Tools",
     "pricing": "Free / Paid",
-    "rating": 4.6,
     "shortDescription": "Simple to-do list and task manager with projects, labels, reminders and recurring tasks.",
     "website": "https://todoist.com",
     "tags": [

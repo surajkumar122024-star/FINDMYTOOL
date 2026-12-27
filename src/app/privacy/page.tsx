@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
-import { SITE_URL, CONTACT_EMAIL } from "@/data/site";
+import { CONTACT_ACTION, SITE_URL } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -105,7 +105,7 @@ export default function PrivacyPage() {
         },
         {
           heading: "Contact",
-          paragraphs: [`For privacy questions or requests, email ${CONTACT_EMAIL}.`],
+          paragraphs: [`For privacy questions or requests, ${CONTACT_ACTION}.`],
         },
       ]}
     />

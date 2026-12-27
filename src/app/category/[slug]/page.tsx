@@ -27,7 +27,7 @@ export async function generateMetadata({
   if (!name) return {};
   return {
     title: name,
-    description: `Reviewed ${name.toLowerCase()} with pros, cons and alternatives.`,
+    description: `${name} compared with pros, cons and alternatives.`,
     alternates: { canonical: `${SITE_URL}/category/${slug}` },
   };
 }
@@ -47,7 +47,7 @@ export default async function CategoryPage({
       <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "All Tools", href: "/tools" }, { name }]} />
       <h1 className="mt-6 text-3xl font-extrabold text-slate-900">{name}</h1>
       <p className="mt-2 text-slate-500">
-        {list.length} {list.length === 1 ? "tool" : "tools"} reviewed in this category.
+        {list.length} {list.length === 1 ? "tool" : "tools"} listed in this category.
       </p>
       <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {list.map((tool) => (

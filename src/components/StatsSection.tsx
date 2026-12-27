@@ -10,7 +10,7 @@ export default function StatsSection({
   categoryCount: number;
 }) {
   const stats = [
-    { value: String(toolCount), label: "Tools reviewed", color: "text-blue-600" },
+    { value: String(toolCount), label: "Tools listed", color: "text-blue-600" },
     { value: String(categoryCount), label: "Categories", color: "text-indigo-600" },
     { value: "Pros & cons", label: "On every tool", color: "text-violet-600" },
     { value: "Free", label: "To browse", color: "text-blue-600" },

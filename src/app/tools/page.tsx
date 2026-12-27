@@ -12,7 +12,7 @@ const categories = Array.from(new Set(tools.map((t) => t.category)));
 
 export const metadata: Metadata = {
   title: "All Tools Directory",
-  description: `Browse all ${tools.length} reviewed online tools. Filter by category or pricing and compare pros, cons and alternatives.`,
+  description: `Browse all ${tools.length} listed online tools. Filter by category or pricing and compare pros, cons and alternatives.`,
   alternates: { canonical: `${SITE_URL}/tools` },
 };
 
@@ -22,7 +22,7 @@ export default function ToolsPage() {
       <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "All Tools" }]} />
       <h1 className="mt-6 text-3xl font-extrabold text-slate-900 sm:text-4xl">All tools directory</h1>
       <p className="mt-3 max-w-2xl text-slate-600">
-        Every tool reviewed on FindMyTool, {tools.length} in total. Filter by category or pricing, then open a tool page to
+        Every tool listed on FindMyTool, {tools.length} in total. Filter by category or pricing, then open a tool page to
         see its pros, cons and alternatives.
       </p>
       <div className="mt-8">

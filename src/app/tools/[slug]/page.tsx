@@ -98,12 +98,36 @@ export default async function ToolPage({
 
       <div className="mt-6 flex flex-wrap gap-2">
         <span className="rounded-full bg-green-50 px-3 py-1 text-sm font-medium text-green-700">{tool.pricing}</span>
-        <span className="rounded-full bg-yellow-50 px-3 py-1 text-sm font-medium text-yellow-700">
-          Editor&apos;s score: {tool.rating}
-        </span>
       </div>
 
       <p className="mt-6 text-lg leading-relaxed text-slate-700">{tool.shortDescription}</p>
+
+      <dl className="mt-6 grid gap-3 rounded-2xl border border-slate-200 bg-white p-5 text-sm sm:grid-cols-2">
+        <div>
+          <dt className="font-semibold text-slate-500">Pricing model</dt>
+          <dd className="mt-0.5 text-slate-900">{tool.pricing}</dd>
+        </div>
+        <div>
+          <dt className="font-semibold text-slate-500">Category</dt>
+          <dd className="mt-0.5 text-slate-900">{tool.category}</dd>
+        </div>
+        <div>
+          <dt className="font-semibold text-slate-500">Official website</dt>
+          <dd className="mt-0.5 text-slate-900">{new URL(tool.website).hostname.replace(/^www\./, "")}</dd>
+        </div>
+        <div>
+          <dt className="font-semibold text-slate-500">Pricing check</dt>
+          <dd className="mt-0.5 text-slate-900">
+            {tool.pricingChecked ? `Compared with the official site in ${tool.pricingChecked}` : "Confirm current plans on the official site"}
+          </dd>
+        </div>
+        {tool.pricingNote && (
+          <div className="sm:col-span-2">
+            <dt className="font-semibold text-slate-500">Pricing note</dt>
+            <dd className="mt-0.5 leading-relaxed text-slate-700">{tool.pricingNote}</dd>
+          </div>
+        )}
+      </dl>
 
       {detail && (
         <>

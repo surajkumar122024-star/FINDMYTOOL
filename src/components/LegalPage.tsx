@@ -18,7 +18,7 @@ export default function LegalPage({
   sections: LegalSection[];
 }) {
   return (
-    <main className="mx-auto max-w-3xl px-4 py-16 text-slate-800 sm:px-6 lg:px-8">
+    <main className="mx-auto max-w-3xl px-4 py-16 text-slate-800 [overflow-wrap:anywhere] sm:px-6 lg:px-8">
       <h1 className="text-3xl font-extrabold text-slate-900 sm:text-4xl">{title}</h1>
       <p className="mt-2 text-sm text-slate-500">Last updated: {updated}</p>
       <p className="mt-6 leading-relaxed">{intro}</p>

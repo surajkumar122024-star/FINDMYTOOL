@@ -47,6 +47,10 @@ export default function ToolLogo({ name, website, size = 48, className = "" }: P
         width={Math.round(size * 0.62)}
         height={Math.round(size * 0.62)}
         loading="lazy"
+        ref={(img) => {
+          // handles images that already failed before React hydrated
+          if (img && img.complete && img.naturalWidth === 0) setFailed(true);
+        }}
         onError={() => setFailed(true)}
       />
     </div>

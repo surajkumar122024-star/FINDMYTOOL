@@ -4,10 +4,13 @@ export interface Tool {
   name: string;
   category: string;
   pricing: 'Free' | 'Paid' | 'Free / Paid' | string;
-  rating: number;
   shortDescription: string;
   website: string;
   tags: string[];
+  /** Short factual pricing note, only set when verified against the official site. */
+  pricingNote?: string;
+  /** Month when the pricing model was last checked against the official site. */
+  pricingChecked?: string;
 }
 
 export interface Category {
