@@ -65,8 +65,8 @@ export default function MethodologyPage() {
 
       <h2 className="mt-10 text-2xl font-bold text-slate-900">Pricing checks</h2>
       <p className="mt-3 leading-relaxed">
-        Vendors change plans often. When we have compared a tool&apos;s pricing model with its official site, the tool
-        page shows &ldquo;Compared with the official site in&rdquo; followed by the month. Listings without that line
+        Vendors change plans often. When we have checked a tool&apos;s pricing model against its published plans, the tool
+        page shows &ldquo;Pricing model checked in&rdquo; followed by the month. Listings without that line
         have not been re-checked recently, so treat the label as a starting point and confirm it on the official site
         before you pay. We do not list exact prices because they go out of date quickly.
       </p>

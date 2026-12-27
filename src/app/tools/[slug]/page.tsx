@@ -121,7 +121,7 @@ export default async function ToolPage({
         <div>
           <dt className="font-semibold text-slate-500">Pricing check</dt>
           <dd className="mt-0.5 text-slate-900">
-            {tool.pricingChecked ? `Compared with the official site in ${tool.pricingChecked}` : "Confirm current plans on the official site"}
+            {tool.pricingChecked ? `Pricing model checked in ${tool.pricingChecked}` : "Confirm current plans on the official site"}
           </dd>
         </div>
         <div className="sm:col-span-2">

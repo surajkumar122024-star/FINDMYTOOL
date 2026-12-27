@@ -113,7 +113,8 @@
       "Voice Cloning",
       "AI Audio",
       "Voiceover"
-    ]
+    ],
+    "pricingChecked": "December 2026"
   },
   {
     "id": "8",
@@ -129,14 +130,16 @@
       "Copywriting",
       "Marketing",
       "Content Creation"
-    ]
+    ],
+    "pricingChecked": "December 2026",
+    "pricingNote": "Paid plans. It offers a short free trial (7 days in the plans we checked) instead of a free plan."
   },
   {
     "id": "9",
     "slug": "semrush",
     "name": "Semrush",
     "category": "SEO Tools",
-    "pricing": "Paid",
+    "pricing": "Free / Paid",
     "rating": 4.6,
     "shortDescription": "SEO and marketing suite with keyword research, rank tracking, site audits and competitor analysis.",
     "website": "https://semrush.com",
@@ -145,7 +148,9 @@
       "Keyword Research",
       "Competitor Audit",
       "Marketing"
-    ]
+    ],
+    "pricingChecked": "December 2026",
+    "pricingNote": "Paid plans. A free account exists with very limited usage."
   },
   {
     "id": "10",
@@ -209,7 +214,8 @@
       "LLM",
       "Coding Partner",
       "Anthropic"
-    ]
+    ],
+    "pricingChecked": "December 2026"
   },
   {
     "id": "14",
@@ -257,7 +263,8 @@
       "Recording",
       "Open Source",
       "Sound Design"
-    ]
+    ],
+    "pricingChecked": "December 2026"
   },
   {
     "id": "17",
@@ -305,7 +312,9 @@
       "Backlink Check",
       "Keywords",
       "Web Ranking"
-    ]
+    ],
+    "pricingChecked": "December 2026",
+    "pricingNote": "Paid plans. Ahrefs also offers a separate free product, Webmaster Tools, for verified site owners."
   },
   {
     "id": "20",
@@ -336,7 +345,8 @@
       "AI Search",
       "Research",
       "Citations"
-    ]
+    ],
+    "pricingChecked": "December 2026"
   },
   {
     "id": "22",
@@ -351,7 +361,8 @@
       "AI Assistant",
       "Google",
       "Chatbot"
-    ]
+    ],
+    "pricingChecked": "December 2026"
   },
   {
     "id": "23",
@@ -426,7 +437,8 @@
       "Screen Recording",
       "Streaming",
       "Open Source"
-    ]
+    ],
+    "pricingChecked": "December 2026"
   },
   {
     "id": "28",
@@ -441,7 +453,9 @@
       "Video Editor",
       "Colour Grading",
       "Professional"
-    ]
+    ],
+    "pricingChecked": "December 2026",
+    "pricingNote": "A free version is available. A paid Studio version is sold as a one-time purchase."
   },
   {
     "id": "29",
@@ -456,7 +470,8 @@
       "Podcast",
       "Transcription",
       "Video Editor"
-    ]
+    ],
+    "pricingChecked": "December 2026"
   },
   {
     "id": "30",
@@ -516,7 +531,8 @@
       "Code Editor",
       "Extensions",
       "Microsoft"
-    ]
+    ],
+    "pricingChecked": "December 2026"
   },
   {
     "id": "34",
@@ -546,7 +562,8 @@
       "SEO",
       "Google",
       "Indexing"
-    ]
+    ],
+    "pricingChecked": "December 2026"
   },
   {
     "id": "36",
@@ -561,7 +578,9 @@
       "Keywords",
       "SEO Audit",
       "Beginners"
-    ]
+    ],
+    "pricingChecked": "December 2026",
+    "pricingNote": "Free use is limited to a few searches per day. Paid plans add more."
   },
   {
     "id": "37",
