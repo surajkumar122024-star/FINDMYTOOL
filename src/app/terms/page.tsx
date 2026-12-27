@@ -34,7 +34,7 @@ export default function TermsPage() {
         {
           heading: "Content and accuracy",
           paragraphs: [
-            "We work to keep listings accurate, but tool features, prices and policies change often and we cannot guarantee that information is complete or current. Always check the official website of a tool before signing up, paying or uploading data. Written opinions are editorial views and not statements of fact.",
+            "We work to keep listings accurate, but tool features, prices and policies change often and we cannot guarantee that information is complete or current. Always check the official website of a tool before signing up, paying or uploading data. Written opinions and the editor’s rating are editorial views and not statements of fact.",
           ],
         },
         {

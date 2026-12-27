@@ -91,7 +91,7 @@ export default function GuidePage() {
       <h2 className="mt-12 text-2xl font-bold text-slate-900">How we review a tool</h2>
       <p className="mt-4 leading-relaxed text-slate-600">
         Each listing is drafted from public information on the tool&apos;s official website and, for pricing, its
-        official pricing or help pages. We do not run lab tests, collect user votes or publish star ratings. When a
+        official pricing or help pages. We do not run lab tests or collect user votes. The editor’s rating on each tool is a personal opinion out of 5, not an average of user votes. When a
         listing&apos;s pricing model has been compared with the official site, the tool page shows the month it was
         checked. Listings cannot be bought, and tools cannot pay to change what we write. Read the full{" "}
         <Link href="/methodology" className="text-indigo-600 underline">methodology</Link>, the{" "}

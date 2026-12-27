@@ -98,6 +98,9 @@ export default async function ToolPage({
 
       <div className="mt-6 flex flex-wrap gap-2">
         <span className="rounded-full bg-green-50 px-3 py-1 text-sm font-medium text-green-700">{tool.pricing}</span>
+        <span className="rounded-full bg-yellow-50 px-3 py-1 text-sm font-medium text-yellow-700">
+          Editor&apos;s rating: {tool.rating.toFixed(1)} / 5
+        </span>
       </div>
 
       <p className="mt-6 text-lg leading-relaxed text-slate-700">{tool.shortDescription}</p>
@@ -119,6 +122,13 @@ export default async function ToolPage({
           <dt className="font-semibold text-slate-500">Pricing check</dt>
           <dd className="mt-0.5 text-slate-900">
             {tool.pricingChecked ? `Compared with the official site in ${tool.pricingChecked}` : "Confirm current plans on the official site"}
+          </dd>
+        </div>
+        <div className="sm:col-span-2">
+          <dt className="font-semibold text-slate-500">About the rating</dt>
+          <dd className="mt-0.5 leading-relaxed text-slate-700">
+            The editor&apos;s rating is a personal opinion. It is not based on user votes or lab tests. See the{" "}
+            <Link href="/methodology" className="text-indigo-600 underline">methodology</Link>.
           </dd>
         </div>
         {tool.pricingNote && (

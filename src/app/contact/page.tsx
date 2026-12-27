@@ -23,7 +23,7 @@ const topics = [
   {
     id: "business",
     title: "Advertising and partnerships",
-    text: "For business questions. Listings are not for sale and tools cannot pay to change what we write.",
+    text: "For business questions. Listings and ratings are not for sale, and tools cannot pay to change what we write.",
     subject: "Business enquiry",
   },
   {

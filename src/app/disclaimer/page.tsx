@@ -31,7 +31,7 @@ export default function DisclaimerPage() {
         {
           heading: "Editorial opinions and how listings are written",
           paragraphs: [
-            "Pros, cons and best-for notes are editorial opinions based on public information, not test results, and the Site does not publish star ratings or scores. Some text is drafted with the help of AI writing tools, so errors are possible. Read the methodology page to see how listings are researched, and confirm important details on the official website.",
+            "Pros, cons, best-for notes and the editor’s rating (out of 5) are editorial opinions based on public information. They are not test results and not an average of user votes. Some text is drafted with the help of AI writing tools, so errors are possible. Read the methodology page to see how listings are researched, and confirm important details on the official website.",
           ],
         },
         {

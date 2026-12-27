@@ -16,7 +16,7 @@ const faqs = [
   },
   {
     q: "How are tools chosen and described?",
-    a: "Tools are added when they are well known or useful in their category. Each listing is drafted from public information on the tool’s official website, and a listing shows a \u201Cpricing checked\u201D note when its pricing model has been compared with the official site. We do not run lab tests or give numeric scores. See the methodology page for the full approach.",
+    a: "Tools are added when they are well known or useful in their category. Each listing is drafted from public information on the tool’s official website, and a listing shows a \u201Cpricing checked\u201D note when its pricing model has been compared with the official site. We do not run lab tests, and the editor’s rating is a personal opinion. See the methodology page for the full approach.",
   },
   {
     q: "Are the tools free?",
@@ -27,8 +27,8 @@ const faqs = [
     a: "No. Listings are not for sale and tools cannot pay to change what we write. The site may show ads, such as Google AdSense, but ads do not decide what is listed or how it is described.",
   },
   {
-    q: "Why are there no star ratings or scores?",
-    a: "Because we do not run tests or collect user votes, a number would not mean anything. Instead each listing states what the tool does, who it suits, its trade-offs and when its pricing was last checked.",
+    q: "What does the editor’s rating mean?",
+    a: "It is a personal rating out of 5 by the site editor, based on public information. It is not an average of user votes and not the result of lab tests, so treat it as a rough guide and read the pros and cons.",
   },
   {
     q: "How do I suggest a tool or report a mistake?",
@@ -451,7 +451,7 @@ export default function Home() {
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <h2 className="text-center text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">How we compare tools</h2>
             <p className="mx-auto mt-3 max-w-2xl text-center text-sm text-slate-500 sm:text-base">
-              No star ratings and no paid placements. Each listing answers the same questions so tools are easy to compare.
+              No paid placements. Each listing answers the same questions so tools are easy to compare. Ratings are the editor’s personal opinion.
             </p>
             <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {[

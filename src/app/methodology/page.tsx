@@ -6,7 +6,7 @@ import { SITE_URL } from "@/data/site";
 export const metadata: Metadata = {
   title: "Methodology: how FindMyTool compares tools",
   description:
-    "How FindMyTool researches and describes online tools, what the pricing labels mean, why there are no star ratings, and how corrections work.",
+    "How FindMyTool researches and describes online tools, what the pricing labels mean, what the editor’s rating is, and how corrections work.",
   alternates: { canonical: `${SITE_URL}/methodology` },
 };
 
@@ -71,10 +71,16 @@ export default function MethodologyPage() {
         before you pay. We do not list exact prices because they go out of date quickly.
       </p>
 
-      <h2 className="mt-10 text-2xl font-bold text-slate-900">Why there are no star ratings</h2>
+      <h2 className="mt-10 text-2xl font-bold text-slate-900">About the editor&apos;s rating</h2>
       <p className="mt-3 leading-relaxed">
-        A star rating implies testing or a large number of user votes. We do neither, so a number would not mean
-        anything. Instead, each listing states the trade-offs in words so you can judge what matters for your use.
+        Each tool shows an &ldquo;editor&apos;s rating&rdquo; out of 5. It is the site editor&apos;s personal opinion of
+        how well the tool fits its category, based on public information. It is <strong>not</strong> an average of user
+        votes, it is not the result of lab tests or benchmarks, and it is not a guarantee of quality. Your own needs may
+        rank tools differently, so use the rating only as a rough starting point and read the pros and cons.
+      </p>
+      <p className="mt-3 leading-relaxed">
+        Ratings are not for sale. Tools cannot pay to raise a rating, and a rating changes only when the editor changes
+        their view.
       </p>
 
       <h2 className="mt-10 text-2xl font-bold text-slate-900">Independence</h2>

@@ -3,6 +3,7 @@ export interface Tool {
   slug: string;
   name: string;
   category: string;
+  rating: number;
   pricing: 'Free' | 'Paid' | 'Free / Paid' | string;
   shortDescription: string;
   website: string;

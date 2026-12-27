@@ -68,11 +68,18 @@ export default function ToolCard({ tool }: ToolCardProps) {
           </div>
         </div>
 
-        {/* Title */}
+        {/* Title & rating */}
         <div className="flex items-baseline gap-2 mb-1.5">
           <h3 className="text-base font-bold text-zinc-950 group-hover:text-blue-600 transition-colors">
             {tool.name}
           </h3>
+          {/* Editor's rating */}
+          <div className="flex items-center gap-0.5 text-amber-500" title="Editor's rating (personal opinion)">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="h-3.5 w-3.5" aria-hidden="true">
+              <path fillRule="evenodd" d="M10.868 2.884c-.321-.772-1.415-.772-1.736 0l-1.83 4.401-4.753.381c-.833.067-1.171 1.107-.536 1.651l3.6 3.102-1.196 4.657c-.209.814.67 1.453 1.378.997l4.09-2.635 4.09 2.635c.708.456 1.587-.183 1.378-.997l-1.196-4.657 3.6-3.102c.635-.544.297-1.584-.536-1.65l-4.752-.382-1.831-4.401z" clipRule="evenodd" />
+            </svg>
+            <span className="text-xs font-bold text-zinc-600">{tool.rating.toFixed(1)}</span>
+          </div>
         </div>
 
         {/* Description */}

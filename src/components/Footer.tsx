@@ -109,7 +109,7 @@ export default function Footer() {
           </p>
           <p>
             FindMyTool is not affiliated with the tools it lists. All product names, logos and trademarks belong to
-            their respective owners and are used only for identification. Descriptions are editorial and may contain errors.
+            their respective owners and are used only for identification. Descriptions and the editor’s ratings are editorial opinions and may contain errors.
             Prices and features change, so confirm details on each tool&apos;s official website. This site may show
             advertising, including Google AdSense.
           </p>

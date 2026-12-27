@@ -12,7 +12,7 @@ export default function ToolsDirectory({ tools, categories }: { tools: Tool[]; c
   const [q, setQ] = useState(params.get("q") ?? "");
   const [category, setCategory] = useState(params.get("category") ?? "All");
   const [pricing, setPricing] = useState(params.get("pricing") ?? "All");
-  const [sort, setSort] = useState<"name" | "newest">("name");
+  const [sort, setSort] = useState<"rating" | "name" | "newest">("rating");
 
   const list = useMemo(() => {
     const term = q.trim().toLowerCase();
@@ -26,7 +26,7 @@ export default function ToolsDirectory({ tools, categories }: { tools: Tool[]; c
           t.shortDescription.toLowerCase().includes(term) ||
           t.tags.some((tag) => tag.toLowerCase().includes(term))
       )
-      .sort((a, b) => (sort === "name" ? a.name.localeCompare(b.name) : Number(b.id) - Number(a.id)));
+      .sort((a, b) => (sort === "name" ? a.name.localeCompare(b.name) : sort === "newest" ? Number(b.id) - Number(a.id) : b.rating - a.rating));
   }, [tools, q, category, pricing, sort]);
 
   const field =
@@ -58,7 +58,8 @@ export default function ToolsDirectory({ tools, categories }: { tools: Tool[]; c
         </label>
         <label>
           <span className="mb-1 block text-xs font-semibold text-slate-500">Sort by</span>
-          <select value={sort} onChange={(e) => setSort(e.target.value as "name" | "newest")} className={field}>
+          <select value={sort} onChange={(e) => setSort(e.target.value as "rating" | "name" | "newest")} className={field}>
+            <option value="rating">Editor&apos;s rating</option>
             <option value="name">Name (A to Z)</option>
             <option value="newest">Recently added</option>
           </select>
