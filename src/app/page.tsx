@@ -1,855 +1,512 @@
-import { TOOL_COUNT_LABEL } from '@/lib/tool-count';
-import Link from 'next/link';
-import { Metadata } from 'next';
-import { Button } from '@/components/ui/button';
-import {
-  Zap,
-  ShieldCheck,
-  Smartphone,
-  ArrowRight,
-  Image as ImageIcon,
-  Maximize,
-  RotateCcw,
-  CheckCircle2,
-  FileImage,
-  Layers,
-  FileText,
-  Code2,
-  MousePointerClick,
-  Download,
-  GraduationCap,
-  Paintbrush,
-  Briefcase,
-  Lock,
-  ServerOff,
-  Gauge,
-  Star,
-  BookOpen,
-  Film,
-  Braces,
-  FileArchive,
-  ScanText,
-  QrCode,
-} from 'lucide-react';
-import { HeroParticlesLoader } from '@/components/HeroParticlesLoader';
-import { AdPlaceholder } from '@/components/AdPlaceholder';
-import { FaqSection } from '@/components/FaqSection';
+import SearchBar from "@/components/SearchBar";
+import Link from "next/link";
+import { SITE_URL } from "@/data/site";
+import ToolCard from "@/components/ToolCard";
+import CategoryCard from "@/components/CategoryCard";
+import StatsSection from "@/components/StatsSection";
+import toolsData from "@/data/tools.json";
+import { collections } from "@/data/collections";
+import { popularSlugs } from "@/data/curation";
+import { Tool, Category } from "@/types";
 
-export const metadata: Metadata = {
-  title: 'OLD TOOLS — Free Browser-Based Image, PDF & Text Tools',
-  description: 'Free browser-based tools for images, PDFs, video, text and documents. Simple guides included and no sign-up needed.',
-  alternates: { canonical: '/' },
-  openGraph: {
-    title: 'OLD TOOLS — Free Browser-Based Image, PDF & Text Tools',
-    description: 'Free browser-based tools for images, PDFs, video, text and documents.',
-    type: 'website',
-    url: 'https://oldtools.online',
-  },
-};
-
-const stats = [
-  { label: 'Free tools', value: TOOL_COUNT_LABEL },
-  { label: 'Browser-based tools', value: 'Available' }, 
-  { label: 'Sign-up required', value: 'None' },
-  { label: 'Cost to use', value: '$0' },
-];
-
-const categories = [
+const faqs = [
   {
-    name: 'Image Tools',
-    description: 'Compress, resize, crop, rotate, watermark, and pick colors from any photo.',
-    icon: ImageIcon,
-    href: '/tools#image-tools',
-    gradient: 'from-blue-600 to-blue-800',
+    q: "What is FindMyTool?",
+    a: "FindMyTool is an independent directory of online tools. Every listing has an overview, a best-for list, pros, cons and alternatives so you can compare options before you sign up.",
   },
   {
-    name: 'Format Converters',
-    description: 'Move between JPG, PNG, WebP, HEIC, and SVG in your browser.',
-    icon: Layers,
-    href: '/tools#format-converters',
-    gradient: 'from-sky-500 to-cyan-600',
+    q: "How are tools chosen and described?",
+    a: "Tools are added when they are well known or useful in their category. Each listing is drafted from public information on the tool’s official website, and a listing shows a \u201Cpricing checked\u201D note when its pricing model has been compared with the official site. We do not run lab tests, and the editor’s rating is a personal opinion. See the methodology page for the full approach.",
   },
   {
-    name: 'Video Tools',
-    description: 'Compress, convert, and turn videos into GIFs — right in your browser.',
-    icon: Film,
-    href: '/tools#video-tools',
-    gradient: 'from-purple-600 to-indigo-700',
+    q: "Are the tools free?",
+    a: "Some are, many have a free plan with limits, and some are paid only. Each card shows a Free, Free / Paid or Paid label. Plans change often, so confirm on the official site.",
   },
   {
-    name: 'PDF Utilities',
-    description: 'Merge, split, compress, and convert PDFs to and from images, all in your browser.',
-    icon: FileText,
-    href: '/tools#pdf-utilities',
-    gradient: 'from-cyan-600 to-teal-700',
+    q: "Can tools pay to be listed or change what you write?",
+    a: "No. Listings are not for sale and tools cannot pay to change what we write. The site may show ads, such as Google AdSense, but ads do not decide what is listed or how it is described.",
   },
   {
-    name: 'Document Photos',
-    description: 'Passport, PAN, visa, and exam photos resized to published form specs.',
-    icon: FileImage,
-    href: '/tools#document-photos',
-    gradient: 'from-indigo-600 to-blue-700',
+    q: "What does the editor’s rating mean?",
+    a: "It is a personal rating out of 5 by the site editor, based on public information. It is not an average of user votes and not the result of lab tests, so treat it as a rough guide and read the pros and cons.",
   },
   {
-    name: 'Text Tools',
-    description: 'Word counter, case converter, text repeater, text to speech, and more.',
-    icon: Code2,
-    href: '/tools#text-tools',
-    gradient: 'from-blue-500 to-indigo-600',
-  },
-  {
-    name: 'Developer Tools',
-    description: 'Base64, JSON formatter, hash generator, UUID, QR codes, and more.',
-    icon: Braces,
-    href: '/tools#developer-tools',
-    gradient: 'from-slate-600 to-slate-800',
-  },
-  {
-    name: 'Calculators',
-    description: 'Age, EMI, GST, percentage, interest, date, and unit conversions.',
-    icon: Maximize,
-    href: '/tools#calculators',
-    gradient: 'from-teal-500 to-blue-600',
-  },
-];
-
-const tools = [
-  {
-    name: 'Image Compressor',
-    slug: 'compressor',
-    description: 'Reduce file size while keeping high quality.',
-    icon: RotateCcw,
-    color: 'bg-blue-500',
-  },
-  {
-    name: 'PDF Compressor',
-    slug: 'pdf-compressor',
-    description: 'Shrink PDF file size right in your browser.',
-    icon: FileArchive,
-    color: 'bg-orange-600',
-  },
-  {
-    name: 'Exam Photo Resizer',
-    slug: 'exam-photo',
-    description: 'Resize your photo for exam and job application forms.',
-    icon: GraduationCap,
-    color: 'bg-indigo-600',
-  },
-  {
-    name: 'Image to PDF',
-    slug: 'image-to-pdf',
-    description: 'Convert multiple images to a single PDF file instantly.',
-    icon: FileImage,
-    color: 'bg-red-500',
-  },
-  {
-    name: 'Image Resizer',
-    slug: 'resizer',
-    description: 'Change dimensions with pixel-perfect accuracy.',
-    icon: Maximize,
-    color: 'bg-cyan-500',
-  },
-  {
-    name: 'Image to Text (OCR)',
-    slug: 'image-to-text',
-    description: 'Extract text from any image or screenshot instantly.',
-    icon: ScanText,
-    color: 'bg-cyan-700',
-  },
-  {
-    name: 'PDF Merge',
-    slug: 'pdf-merge',
-    description: 'Combine multiple PDF files into a single document.',
-    icon: FileText,
-    color: 'bg-orange-500',
-  },
-  {
-    name: 'QR Code Generator',
-    slug: 'qr-code-generator',
-    description: 'Create a QR code for a URL, text, Wi-Fi, or contact card.',
-    icon: QrCode,
-    color: 'bg-violet-500',
-  },
-];
-
-const featuredPosts = [
-  {
-    title: 'How to Compress Images and Keep Them Sharp',
-    slug: 'how-to-compress-images',
-    excerpt: 'A practical walkthrough of quality settings, formats, and when compression actually helps.',
-  },
-  {
-    title: 'JPG vs PNG vs WebP — Which Format Should You Use?',
-    slug: 'jpg-vs-png-vs-webp',
-    excerpt: 'A side-by-side comparison of the three most common image formats and where each one wins.',
-  },
-  {
-    title: 'How to Convert HEIC to JPG: Complete Guide',
-    slug: 'how-to-convert-heic-to-jpg',
-    excerpt: "Why iPhone photos won't open everywhere, and how to fix it in seconds.",
-  },
-  {
-    title: 'How to Convert Images to PDF Online',
-    slug: 'how-to-convert-image-to-pdf',
-    excerpt: 'Combine photos and scans into one properly ordered PDF, right in your browser.',
-  },
-  {
-    title: 'How to Convert PNG to JPG Online',
-    slug: 'how-to-convert-png-to-jpg',
-    excerpt: 'Shrink PNG files by switching to JPG, with no upload and no quality surprises.',
-  },
-  {
-    title: 'How to Merge PDF Files',
-    slug: 'how-to-merge-pdf-files',
-    excerpt: 'Combine several PDFs into a single document in a few clicks.',
+    q: "How do I suggest a tool or report a mistake?",
+    a: "Use the contact page. Send the tool name and website, or the page address and what needs fixing.",
   },
 ];
 
 export default function Home() {
-  return (
-    <div className="flex flex-col min-h-screen">
-      {/* Hero Section */}
-      <section className="relative pt-20 md:pt-32 pb-12 md:pb-20 px-4 overflow-hidden">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[600px] bg-gradient-to-b from-primary/10 to-transparent -z-10 blur-3xl opacity-50" />
-        <HeroParticlesLoader />
-        <div className="max-w-7xl mx-auto text-center space-y-6 md:space-y-8">
-          <div className="animate-in fade-in slide-in-from-bottom-4 duration-700 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium">
-            <Zap size={16} fill="currentColor" />
-            <span>{TOOL_COUNT_LABEL} free online tools for everyday tasks</span>
-          </div>
-          <h1 className="animate-in fade-in slide-in-from-bottom-4 duration-700 delay-150 fill-mode-both text-5xl md:text-7xl font-extrabold tracking-tight text-foreground max-w-4xl mx-auto leading-[1.1]">
-            Your File, Fixed <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">
-              Before the Page Even Loads.
-            </span>
-          </h1>
-          <p className="animate-in fade-in slide-in-from-bottom-4 duration-700 delay-300 fill-mode-both text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            OLD TOOLS is a free suite of browser-based tools for images, PDFs, video, text, documents, and everyday tasks. Supported file-processing tools work locally in your browser, so your files do not need to be sent to our servers. No account is required.
-          </p>
-          <div className="animate-in fade-in slide-in-from-bottom-4 duration-700 delay-500 fill-mode-both flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
-            <Button size="lg" className="h-14 px-8 text-lg rounded-xl shadow-xl shadow-primary/25 transition-transform duration-300 hover:scale-105" asChild>
-              <Link href="/tools">
-                Browse All Tools <ArrowRight className="ml-2" />
-              </Link>
-            </Button>
-            <Button size="lg" variant="outline" className="h-14 px-8 text-lg rounded-xl glass border-2 hover:border-primary transition-all duration-300 hover:scale-105" asChild>
-              <Link href="/about">How it works</Link>
-            </Button>
-          </div>
+  const siteJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "FindMyTool",
+    url: SITE_URL,
+  };
+  const tools: Tool[] = toolsData as Tool[];
 
-          {/* Signature: live conversion strip — a small honest demo of what actually happens */}
-          <div className="animate-in fade-in slide-in-from-bottom-4 duration-700 delay-700 fill-mode-both pt-6 md:pt-10 flex justify-center" aria-hidden="true">
-            <div className="glass border rounded-2xl px-6 py-5 inline-flex items-center gap-4 sm:gap-6">
-              <div className="convert-cycle flex items-center gap-4 sm:gap-6 min-w-[260px] sm:min-w-[320px]">
-                {[
-                  { from: 'photo.heic', to: 'photo.jpg' },
-                  { from: 'image.png', to: 'image.webp' },
-                  { from: 'scan.pdf', to: 'scan.png' },
-                ].map((pair, i) => (
-                  <div
-                    key={pair.from}
-                    className="convert-item flex items-center gap-3 sm:gap-4"
-                    style={{ animationDelay: `${i * 3.2}s` }}
+  const categories: Category[] = [
+    {
+      name: "AI Tools",
+      slug: "ai-tools",
+      iconName: "ai",
+      description: "Chatbots, copywriters, and generative art models.",
+      count: tools.filter((t) => t.category === "AI Tools").length,
+    },
+    {
+      name: "Image Tools",
+      slug: "image-tools",
+      iconName: "image",
+      description: "Image compressors, vector editors, background removers.",
+      count: tools.filter((t) => t.category === "Image Tools").length,
+    },
+    {
+      name: "PDF Tools",
+      slug: "pdf-tools",
+      iconName: "pdf",
+      description: "PDF editors, converters, compressors, document utilities.",
+      count: tools.filter((t) => t.category === "PDF Tools").length,
+    },
+    {
+      name: "Video Tools",
+      slug: "video-tools",
+      iconName: "video",
+      description: "Screen recorders, video editors, production helpers.",
+      count: tools.filter((t) => t.category === "Video Tools").length,
+    },
+    {
+      name: "Audio Tools",
+      slug: "audio-tools",
+      iconName: "audio",
+      description: "Text-to-speech generators and voice editors.",
+      count: tools.filter((t) => t.category === "Audio Tools").length,
+    },
+    {
+      name: "Writing Tools",
+      slug: "writing-tools",
+      iconName: "writing",
+      description: "AI writing assistants, grammar checkers, translators.",
+      count: tools.filter((t) => t.category === "Writing Tools").length,
+    },
+    {
+      name: "Coding Tools",
+      slug: "coding-tools",
+      iconName: "code",
+      description: "AI code editors, prompt-to-UI platforms, environments.",
+      count: tools.filter((t) => t.category === "Coding Tools").length,
+    },
+    {
+      name: "SEO Tools",
+      slug: "seo-tools",
+      iconName: "seo",
+      description: "Rank trackers, backlink checkers, content audit tools.",
+      count: tools.filter((t) => t.category === "SEO Tools").length,
+    },
+    {
+      name: "Marketing Tools",
+      slug: "marketing-tools",
+      iconName: "marketing",
+      description: "Email automation platforms and digital marketing suites.",
+      count: tools.filter((t) => t.category === "Marketing Tools").length,
+    },
+    {
+      name: "Productivity Tools",
+      slug: "productivity-tools",
+      iconName: "productivity",
+      description: "Wiki platforms, workspace layouts, and agile trackers.",
+      count: tools.filter((t) => t.category === "Productivity Tools").length,
+    },
+  ];
+
+  const trendingTools = popularSlugs
+    .map((slug) => tools.find((t) => t.slug === slug))
+    .filter((t): t is Tool => Boolean(t))
+    .slice(0, 4);
+  const shown = new Set(trendingTools.map((t) => t.id));
+  const take = (list: Tool[], n: number) => {
+    const picked = list.filter((t) => !shown.has(t.id)).slice(0, n);
+    picked.forEach((t) => shown.add(t.id));
+    return picked;
+  };
+  const freeTools = take(tools.filter((t) => t.pricing === "Free"), 4);
+  const featuredAITools = take(tools.filter((t) => t.category === "AI Tools"), 4);
+  const recentTools = take([...tools].sort((a, b) => Number(b.id) - Number(a.id)), 8);
+
+  const popularSearches = ["ChatGPT", "Canva", "PDF", "Video editor", "SEO", "Notion", "Cursor"];
+
+  // Category chips with emoji icons
+  const categoryChips = [
+    { name: "AI Tools", icon: "🤖", slug: "ai-tools" },
+    { name: "Image Tools", icon: "🖼️", slug: "image-tools" },
+    { name: "PDF Tools", icon: "📄", slug: "pdf-tools" },
+    { name: "Video Tools", icon: "🎬", slug: "video-tools" },
+    { name: "Audio Tools", icon: "🎵", slug: "audio-tools" },
+    { name: "Writing Tools", icon: "✍️", slug: "writing-tools" },
+    { name: "Coding Tools", icon: "💻", slug: "coding-tools" },
+    { name: "SEO Tools", icon: "📈", slug: "seo-tools" },
+    { name: "Marketing", icon: "📣", slug: "marketing-tools" },
+    { name: "Productivity", icon: "⚡", slug: "productivity-tools" },
+  ];
+
+  return (
+    <div className="flex min-h-screen flex-col bg-white text-slate-900 selection:bg-blue-100 selection:text-blue-900">
+      <main className="flex-1">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }} />
+        {/* ─── HERO ─────────────────────────────────────────────────────── */}
+        <section
+          className="relative overflow-hidden pb-20 pt-20 sm:pb-28 sm:pt-28"
+          style={{
+            background:
+              "linear-gradient(160deg, #EFF6FF 0%, #F5F3FF 40%, #FFFFFF 100%)",
+          }}
+        >
+          {/* Decorative blobs */}
+          <div className="pointer-events-none absolute -top-24 -left-24 h-[500px] w-[500px] rounded-full bg-blue-400/10 blur-[100px]" />
+          <div className="pointer-events-none absolute -bottom-24 -right-24 h-[500px] w-[500px] rounded-full bg-violet-400/10 blur-[100px]" />
+          <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[300px] w-[600px] rounded-full bg-indigo-300/8 blur-[80px]" />
+
+          <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+            {/* Badge */}
+            <div className="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50/80 px-4 py-1.5 text-xs font-semibold text-blue-700 backdrop-blur-sm">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-blue-500" />
+              A curated directory of online tools
+            </div>
+
+            {/* Headline */}
+            <h1 className="mt-7 text-[2.6rem] font-extrabold leading-[1.1] tracking-tight text-slate-900 sm:text-6xl lg:text-7xl">
+              Discover the Best{" "}
+              <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 bg-clip-text text-transparent">
+                AI &amp; Online Tools
+              </span>
+            </h1>
+
+            {/* Sub-headline */}
+            <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-slate-500 sm:text-xl">
+              Browse tools for AI, design, coding, video, audio, SEO and
+              productivity. Every listing has pros, cons and alternatives.
+            </p>
+
+{/* Search Bar */}
+<div className="mx-auto mt-10 max-w-2xl">
+  <SearchBar />
+</div>
+
+              {/* Colorful Category Chips with icons */}
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
+                {categoryChips.map((chip) => (
+                  <Link
+                    key={chip.slug}
+                    href={`/category/${chip.slug}`}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-slate-200/70 bg-white/80 px-3.5 py-1.5 text-[11px] font-semibold text-slate-600 shadow-sm backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 hover:shadow-md"
                   >
-                    <span className="font-mono text-sm sm:text-base px-3 py-1.5 rounded-lg bg-muted text-muted-foreground border">
-                      {pair.from}
-                    </span>
-                    <span className="convert-arrow text-primary">
-                      <ArrowRight size={20} />
-                    </span>
-                    <span className="font-mono text-sm sm:text-base px-3 py-1.5 rounded-lg bg-primary/10 text-primary border border-primary/20">
-                      {pair.to}
-                    </span>
-                  </div>
+                    <span>{chip.icon}</span>
+                    {chip.name}
+                  </Link>
                 ))}
               </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      {/* Stats Bar */}
-      <section className="px-4 pb-8 md:pb-12">
-        <div className="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-4">
-          {stats.map((stat, i) => (
-            <div
-              key={stat.label}
-              className="animate-in fade-in slide-in-from-bottom-4 fill-mode-both glass border-2 border-transparent rounded-2xl p-6 text-center transition-all duration-300 hover:border-primary/40 hover:-translate-y-1 hover:shadow-lg hover:shadow-primary/10"
-              style={{ animationDuration: '700ms', animationDelay: `${800 + i * 100}ms` }}
-            >
-              <div className="text-3xl font-extrabold text-primary">{stat.value}</div>
-              <div className="text-sm text-muted-foreground mt-1">{stat.label}</div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Ad Space */}
-      <div className="max-w-7xl mx-auto px-4 w-full mb-12">
-        <AdPlaceholder />
-      </div>
-
-      {/* Tool Preview Showcase */}
-      <section className="px-4 pb-20">
-        <div className="max-w-6xl mx-auto space-y-12">
-          <div className="text-center space-y-4">
-            <span className="inline-block text-xs font-semibold tracking-widest text-primary uppercase">
-              Preview
-            </span>
-            <h2 className="text-3xl md:text-4xl font-bold">See The Tool Before You Use It</h2>
-            <p className="text-muted-foreground max-w-xl mx-auto">
-              A quick preview of what each tool does before you open it.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[
-              {
-                title: 'Image Compressor',
-                desc: 'Drag, compress, download — all in-browser, no upload to any server.',
-                badge: '100% Client-Side',
-                image: '/card-compressor-v2.jpg',
-                href: '/tools/compressor',
-              },
-              {
-                title: 'Image Converter',
-                desc: 'Convert JPG, PNG, WebP and more right in your browser, with no upload.',
-                badge: 'Free · No Signup',
-                image: '/card-jpg-to-png-v2.jpg',
-                href: '/tools/image-converter',
-              },
-              {
-                title: 'Exam Photo Resizer',
-                desc: 'Resize your photo to common exam-form dimensions; always check the official notification.',
-                badge: 'Made for Indian Forms',
-                image: '/card-exam-photo-v3.jpg',
-                href: '/tools/exam-photo',
-              },
-            ].map((card, i) => (
-              <Link
-                key={card.title}
-                href={card.href}
-                className="animate-in fade-in slide-in-from-bottom-4 fill-mode-both glass border-2 border-transparent rounded-2xl overflow-hidden transition-all duration-300 hover:border-primary/40 hover:-translate-y-1.5 hover:shadow-lg hover:shadow-primary/10 block"
-                style={{ animationDuration: '700ms', animationDelay: `${i * 100}ms` }}
-              >
-                <div className="aspect-video bg-muted/40 border-b overflow-hidden relative">
-                  <img
-                    src={card.image}
-                    alt={`${card.title} tool interface preview`}
-                    className="w-full h-full object-cover object-top"
-                    loading="lazy"
-                  />
-                </div>
-                <div className="p-5 text-left">
-                  <h3 className="font-semibold text-lg mb-1.5">{card.title}</h3>
-                  <p className="text-muted-foreground text-sm leading-relaxed">{card.desc}</p>
-                  <span className="inline-block mt-3 text-xs font-semibold text-primary bg-primary/10 px-2.5 py-1 rounded-full">
-                    {card.badge}
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Popular Categories */}
-      <section className="py-20 px-4">
-        <div className="max-w-7xl mx-auto space-y-12">
-          <div className="text-center space-y-4">
-            <span className="inline-block text-xs font-semibold tracking-widest text-primary uppercase">
-              Premium UI
-            </span>
-            <h2 className="text-3xl md:text-4xl font-bold">Browse by Category</h2>
-            <p className="text-muted-foreground max-w-xl mx-auto">
-              Eight categories covering everything from quick image edits to developer utilities.
-            </p>
-          </div>
-          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
-            {categories.map((cat, i) => (
-              <Link key={cat.name} href={cat.href}>
-                <div
-                  className={`shine-card group h-full p-4 sm:p-6 bg-gradient-to-br ${cat.gradient} text-white border-2 border-white/10 transition-all duration-300 hover:border-white/60 hover:scale-[1.03] hover:shadow-2xl`}
-                  style={{ animationDelay: `${i * 80}ms` }}
-                >
-                  <div className="w-10 h-10 sm:w-12 sm:h-12 bg-white/15 backdrop-blur-sm rounded-xl flex items-center justify-center mb-3 sm:mb-5 group-hover:scale-110 group-hover:rotate-6 transition-transform duration-500">
-                    <cat.icon size={18} className="sm:hidden" />
-                    <cat.icon size={22} className="hidden sm:block" />
-                  </div>
-                  <h3 className="text-base sm:text-lg font-bold mb-1.5 sm:mb-2">{cat.name}</h3>
-                  <p className="text-white/80 text-xs sm:text-sm leading-snug sm:leading-relaxed mb-3 sm:mb-4 line-clamp-3 sm:line-clamp-none">{cat.description}</p>
-                  <span className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold group-hover:gap-2 transition-all">
-                    Explore <ArrowRight size={14} />
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Popular Tools Grid */}
-      <section id="tools" className="py-20 px-4 bg-muted/30">
-        <div className="max-w-7xl mx-auto space-y-12">
-          <div className="text-center space-y-4">
-            <h2 className="text-3xl md:text-4xl font-bold">Most Used Tools</h2>
-            <p className="text-muted-foreground max-w-xl mx-auto">
-              A quick shortcut to the tools people reach for most often.
-            </p>
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
-            {tools.map((tool) => (
-              <Link key={tool.slug} href={`/tools/${tool.slug}`}>
-                <div className="group h-full p-4 sm:p-6 glass rounded-2xl border-2 border-transparent transition-all duration-300 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10 hover:-translate-y-1.5">
-                  <div
-                    className={`w-10 h-10 sm:w-12 sm:h-12 ${tool.color} rounded-xl flex items-center justify-center text-white mb-3 sm:mb-6 group-hover:scale-110 transition-transform`}
-                  >
-                    <tool.icon size={20} className="sm:hidden" />
-                    <tool.icon size={24} className="hidden sm:block" />
-                  </div>
-                  <h3 className="text-base sm:text-xl font-bold mb-1.5 sm:mb-2">{tool.name}</h3>
-                  <p className="text-muted-foreground text-xs sm:text-sm leading-snug sm:leading-relaxed mb-3 sm:mb-6 line-clamp-3 sm:line-clamp-none">{tool.description}</p>
-                  <div className="text-primary text-xs sm:text-sm font-semibold inline-flex items-center gap-1 group-hover:gap-2 transition-all">
-                    Launch Tool <ArrowRight size={14} />
-                  </div>
-                </div>
-              </Link>
-            ))}
-          </div>
-          <div className="text-center">
-            <Button size="lg" variant="outline" className="rounded-xl glass" asChild>
-              <Link href="/tools">
-                View All {TOOL_COUNT_LABEL} Tools <ArrowRight className="ml-2" size={18} />
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      {/* ============================================================ */}
-      {/* BOTTOM SECTION — REDESIGNED (Why Choose → Final CTA)          */}
-      {/* ============================================================ */}
-
-      {/* 1. Why Choose OLD TOOLS — 6 premium feature cards */}
-      <section className="py-24 px-4 relative overflow-hidden">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/5 rounded-full blur-3xl -z-10" />
-        <div className="max-w-7xl mx-auto space-y-16">
-          <div className="text-center space-y-4 max-w-2xl mx-auto">
-            <span className="inline-block text-xs font-semibold tracking-widest text-primary uppercase">
-              Why OLD TOOLS
-            </span>
-            <h2 className="text-4xl md:text-5xl font-bold tracking-tight">
-              Built Differently From Other Tool Sites
-            </h2>
-            <p className="text-muted-foreground text-lg">
-              Every design decision here traces back to one idea: your files are yours, and a tool
-              shouldn&apos;t need to see them to be useful.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[
-              {
-                icon: ShieldCheck,
-                title: 'Privacy by Design',
-                description:
-                  'Supported file-processing tools run in your browser using web APIs. Check each tool’s instructions for its supported formats and processing requirements.',
-              },
-              {
-                icon: Zap,
-                title: 'Instant Results',
-                description:
-                  'Skipping the upload step entirely means results appear the moment you click — even on a slow mobile connection.',
-              },
-              {
-                icon: Gauge,
-                title: 'No Paywalls',
-                description:
-                  'Every tool is free, with no account, no watermark, and no artificial file-size limit hiding behind a subscription.',
-              },
-              {
-                icon: Smartphone,
-                title: 'Works Everywhere',
-                description:
-                  'Fully responsive across desktop, tablet, and mobile, so the same workflow holds up wherever you are.',
-              },
-              {
-                icon: Lock,
-                title: 'No Account Needed',
-                description:
-                  'Open a tool and use it immediately. No sign-up form, no email capture, no friction between you and your result.',
-              },
-              {
-                icon: ServerOff,
-                title: 'Zero Server Storage',
-                description:
-                  'There is no database of uploaded files sitting on a server, because there is no upload step to begin with.',
-              },
-            ].map((item, idx) => (
-              <div
-                key={idx}
-                className="group relative p-8 rounded-3xl border-2 border-transparent bg-card/50 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-primary/10 hover:border-primary/50"
-              >
-                <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-primary/[0.03] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                <div className="relative">
-                  <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mb-6 group-hover:scale-110 group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300">
-                    <item.icon size={22} />
-                  </div>
-                  <h3 className="text-lg font-bold mb-2">{item.title}</h3>
-                  <p className="text-muted-foreground text-sm leading-relaxed">{item.description}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 2. How It Works — 3 steps */}
-      <section className="py-24 px-4 bg-muted/30">
-        <div className="max-w-6xl mx-auto space-y-16">
-          <div className="text-center space-y-4 max-w-2xl mx-auto">
-            <span className="inline-block text-xs font-semibold tracking-widest text-primary uppercase">
-              Simple by Design
-            </span>
-            <h2 className="text-4xl md:text-5xl font-bold tracking-tight">How It Works</h2>
-            <p className="text-muted-foreground text-lg">
-              Most tools follow a simple browser-based workflow. Individual steps vary by tool and file type.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
-            <div className="hidden md:block absolute top-9 left-[16.5%] right-[16.5%] h-px bg-gradient-to-r from-transparent via-border to-transparent" />
-            {[
-              {
-                icon: MousePointerClick,
-                step: '01',
-                title: 'Choose a Tool',
-                description: `Pick from ${TOOL_COUNT_LABEL} tools organized by category — image, PDF, or text.`,
-              },
-              {
-                icon: Zap,
-                step: '02',
-                title: 'Process Instantly',
-                description: 'Your file is handled locally in your browser the moment you upload it.',
-              },
-              {
-                icon: Download,
-                step: '03',
-                title: 'Download Result',
-                description: 'Get your finished file immediately — no waiting, no watermark.',
-              },
-            ].map((item, idx) => (
-              <div key={idx} className="relative flex flex-col items-center text-center space-y-4">
-                <div className="relative z-10 w-[72px] h-[72px] rounded-2xl bg-background border-2 border-primary/20 flex items-center justify-center text-primary shadow-lg shadow-primary/5">
-                  <item.icon size={28} />
-                </div>
-                <span className="text-xs font-bold text-primary/50 tracking-widest">STEP {item.step}</span>
-                <h3 className="text-xl font-bold">{item.title}</h3>
-                <p className="text-muted-foreground text-sm leading-relaxed max-w-[240px]">{item.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 3. Featured Blog Posts */}
-      <section className="py-24 px-4">
-        <div className="max-w-7xl mx-auto space-y-16">
-          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
-            <div className="space-y-4 max-w-xl">
-              <span className="inline-block text-xs font-semibold tracking-widest text-primary uppercase">
-                From the Blog
-              </span>
-              <h2 className="text-4xl md:text-5xl font-bold tracking-tight">Guides &amp; Tutorials</h2>
-              <p className="text-muted-foreground text-lg">
-                Practical, in-depth guides on formats, compression, and getting the most out of each tool.
-              </p>
-            </div>
-            <Link
-              href="/blog"
-              className="hidden sm:inline-flex items-center gap-1 text-sm font-semibold text-primary hover:gap-2 transition-all whitespace-nowrap"
-            >
-              View all articles <ArrowRight size={16} />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
-            {featuredPosts.map((post) => (
-              <div
-                key={post.slug}
-                className="group h-full flex flex-col rounded-3xl border bg-card/50 backdrop-blur-sm overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-primary/10 hover:border-primary/30"
-              >
-                <div className="p-4 sm:p-7 flex flex-col flex-1">
-                  <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-3 sm:mb-5">
-                    <BookOpen size={16} className="sm:hidden" />
-                    <BookOpen size={18} className="hidden sm:block" />
-                  </div>
-                  <h3 className="text-sm sm:text-base font-bold mb-1.5 sm:mb-2 leading-snug flex-shrink-0 line-clamp-2 sm:line-clamp-none">{post.title}</h3>
-                  <p className="text-muted-foreground text-xs sm:text-sm leading-snug sm:leading-relaxed flex-1 mb-3 sm:mb-6 line-clamp-2 sm:line-clamp-none">{post.excerpt}</p>
-                  <Link
-                    href={`/blog/${post.slug}`}
-                    className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-primary group-hover:gap-2 transition-all"
-                  >
-                    Read More <ArrowRight size={14} />
+            <p className="mt-6 text-sm text-slate-500">
+              Popular searches:{" "}
+              {popularSearches.map((term, i) => (
+                <span key={term}>
+                  <Link href={`/search?q=${encodeURIComponent(term)}`} className="font-medium text-blue-600 hover:underline">
+                    {term}
                   </Link>
-                </div>
-              </div>
+                  {i < popularSearches.length - 1 ? ", " : ""}
+                </span>
+              ))}
+            </p>
+
+            {/* Animated Stats */}
+            <StatsSection toolCount={tools.length} categoryCount={categories.length} />
+          </div>
+        </section>
+
+        {/* ─── CATEGORIES ──────────────────────────────────────────────── */}
+        <section
+          id="categories"
+          className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8"
+        >
+          <div className="mb-8 flex flex-col gap-1 text-center md:text-left">
+            <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+              Browse by Category
+            </h2>
+            <p className="text-sm text-slate-500 sm:text-base">
+              Explore tools across 10 categories.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+            {categories.map((cat) => (
+              <CategoryCard key={cat.slug} category={cat} />
             ))}
           </div>
+        </section>
 
-          <div className="text-center sm:hidden">
-            <Button size="lg" variant="outline" className="rounded-xl glass" asChild>
-              <Link href="/blog">
-                View All Articles <ArrowRight className="ml-2" size={18} />
+        {/* ─── TRENDING TOOLS ──────────────────────────────────────────── */}
+        <section
+          id="trending"
+          className="border-t border-slate-100 bg-gradient-to-b from-slate-50/60 to-white py-16"
+        >
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="mb-8 flex flex-col gap-1 md:flex-row md:items-end md:justify-between">
+              <div>
+                <div className="mb-2 inline-flex items-center gap-2 rounded-full bg-orange-50 px-3 py-1 text-xs font-bold text-orange-600">
+                  ⭐ Popular picks
+                </div>
+                <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+                  Popular tools
+                </h2>
+                <p className="mt-1 text-sm text-slate-500 sm:text-base">
+                  Well-known tools, picked by the editor.
+                </p>
+              </div>
+              <a
+                href="#categories"
+                className="text-sm font-semibold text-blue-600 hover:text-blue-700 transition-colors"
+              >
+                View all tools →
+              </a>
+            </div>
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {trendingTools.map((tool) => (
+                <ToolCard key={tool.id} tool={tool} />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ─── FEATURED AI TOOLS ───────────────────────────────────────── */}
+        <section className="py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="mb-8 flex flex-col gap-1 md:flex-row md:items-end md:justify-between">
+              <div>
+                <div className="mb-2 inline-flex items-center gap-2 rounded-full bg-violet-50 px-3 py-1 text-xs font-bold text-violet-600">
+                  🤖 AI Spotlight
+                </div>
+                <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+                  Featured AI Tools
+                </h2>
+                <p className="mt-1 text-sm text-slate-500 sm:text-base">
+                  AI assistants and generators in the directory.
+                </p>
+              </div>
+              <a
+                href="#categories"
+                className="text-sm font-semibold text-blue-600 hover:text-blue-700 transition-colors"
+              >
+                Browse AI tools →
+              </a>
+            </div>
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {featuredAITools.map((tool) => (
+                <ToolCard key={tool.id} tool={tool} />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ─── FIND BY GOAL ────────────────────────────────────────────── */}
+        <section id="goals" className="border-t border-slate-100 bg-gradient-to-b from-slate-50/60 to-white py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="mb-8 flex flex-col gap-1">
+              <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">Find tools by goal</h2>
+              <p className="text-sm text-slate-500 sm:text-base">Short, curated lists for the way you work.</p>
+            </div>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {collections.map((c) => (
+                <Link
+                  key={c.slug}
+                  href={`/best/${c.slug}`}
+                  className="group flex items-start gap-4 rounded-2xl border border-slate-100 bg-white p-5 shadow-sm transition-all hover:-translate-y-1 hover:border-blue-100 hover:shadow-md"
+                >
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-2xl">{c.icon}</span>
+                  <span>
+                    <span className="block text-base font-bold text-slate-900 group-hover:text-blue-600">{c.title.replace("Best Tools for ", "")}</span>
+                    <span className="mt-1 block text-sm leading-relaxed text-slate-500">{c.blurb}</span>
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ─── FREE TOOLS ──────────────────────────────────────────────── */}
+        <section className="py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="mb-8 flex flex-col gap-1">
+              <div className="mb-2 inline-flex w-fit items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-600">
+                Free
+              </div>
+              <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">Completely free tools</h2>
+              <p className="text-sm text-slate-500 sm:text-base">No paid plan needed for the core product.</p>
+            </div>
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {freeTools.map((tool) => (
+                <ToolCard key={tool.id} tool={tool} />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ─── RECENTLY ADDED ──────────────────────────────────────────── */}
+        <section id="featured" className="border-t border-slate-100 bg-gradient-to-b from-slate-50/60 to-white py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="mb-8 flex flex-col gap-1">
+              <div className="mb-2 inline-flex w-fit items-center gap-2 rounded-full bg-orange-50 px-3 py-1 text-xs font-bold text-orange-600">
+                New
+              </div>
+              <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">Recently added</h2>
+              <p className="text-sm text-slate-500 sm:text-base">The newest listings in the directory.</p>
+            </div>
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {recentTools.map((tool) => (
+                <ToolCard key={tool.id} tool={tool} />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <div className="pb-4 text-center">
+          <Link href="/tools" className="inline-block rounded-xl bg-slate-900 px-6 py-3 text-sm font-bold text-white transition hover:bg-slate-700">
+            Browse all {tools.length} tools
+          </Link>
+        </div>
+
+        {/* ─── HOW IT WORKS ────────────────────────────────────────────── */}
+        <section className="py-16">
+          <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+            <h2 className="text-center text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">How FindMyTool works</h2>
+            <div className="mt-10 grid gap-6 sm:grid-cols-3">
+              {[
+                { n: "1", t: "Search or browse", d: "Type what you need or pick a category or goal." },
+                { n: "2", t: "Compare options", d: "Read the overview, pros, cons and alternatives on each tool page." },
+                { n: "3", t: "Visit the official site", d: "Confirm current plans and prices, then sign up with confidence." },
+              ].map((step) => (
+                <div key={step.n} className="rounded-2xl border border-slate-100 bg-white p-6 text-center shadow-sm">
+                  <span className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-blue-600 text-sm font-bold text-white">{step.n}</span>
+                  <h3 className="mt-4 font-bold text-slate-900">{step.t}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-500">{step.d}</p>
+                </div>
+              ))}
+            </div>
+            <p className="mt-8 text-center text-sm text-slate-500">
+              New to this? Read the <Link href="/guide" className="font-semibold text-blue-600 hover:underline">guide to choosing the right tool</Link>.
+            </p>
+          </div>
+        </section>
+
+        {/* ─── WHY FINDMYTOOL ──────────────────────────────────────────── */}
+        <section id="about" className="border-t border-slate-100 bg-white py-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-3xl text-center">
+              <h2 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+                Why Choose{" "}
+                <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+                  FindMyTool?
+                </span>
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-slate-500 sm:text-lg">
+                Every listing is written for people choosing between tools: what it does, who it suits and what to watch out for.
+              </p>
+            </div>
+
+            <div className="mx-auto mt-14 grid max-w-5xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {[
+                {
+                  icon: "✅",
+                  bg: "bg-blue-50",
+                  title: "Sourced from official sites",
+                  desc: "Listings draw on each tool’s own website and pricing page, with pros, cons and alternatives.",
+                },
+                {
+                  icon: "⚡",
+                  bg: "bg-emerald-50",
+                  title: "Easy to compare",
+                  desc: "Every tool page links to similar tools so you can compare options quickly.",
+                },
+                {
+                  icon: "💰",
+                  bg: "bg-violet-50",
+                  title: "Pricing Transparency",
+                  desc: "Free, Paid and Free / Paid labels, with a reminder to confirm current plans on the official site.",
+                },
+              ].map((f) => (
+                <div
+                  key={f.title}
+                  className="group rounded-2xl border border-slate-100 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-100 hover:shadow-md"
+                >
+                  <div className={`mb-4 flex h-11 w-11 items-center justify-center rounded-xl text-xl ${f.bg}`}>
+                    {f.icon}
+                  </div>
+                  <h3 className="text-base font-bold text-slate-900">{f.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-500">{f.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ─── METHODOLOGY ─────────────────────────────────────────────── */}
+        <section id="methodology" className="border-t border-slate-100 py-16">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <h2 className="text-center text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">How we compare tools</h2>
+            <p className="mx-auto mt-3 max-w-2xl text-center text-sm text-slate-500 sm:text-base">
+              No paid placements. Each listing answers the same questions so tools are easy to compare. Ratings are the editor’s personal opinion.
+            </p>
+            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                { t: "What it does", d: "A plain description of the tool’s main job and who it suits." },
+                { t: "What it costs", d: "Free, Free / Paid or Paid, checked against the official pricing page where we say so." },
+                { t: "Trade-offs", d: "Pros and cons, including free-plan limits and learning curve." },
+                { t: "Alternatives", d: "Similar tools to compare before you decide." },
+              ].map((m) => (
+                <div key={m.t} className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
+                  <h3 className="font-bold text-slate-900">{m.t}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-500">{m.d}</p>
+                </div>
+              ))}
+            </div>
+            <p className="mt-8 text-center text-sm">
+              <Link href="/methodology" className="font-semibold text-blue-600 hover:underline">Read the full methodology</Link>
+            </p>
+          </div>
+        </section>
+
+        {/* ─── FAQ ─────────────────────────────────────────────────────── */}
+        <section id="faq" className="border-t border-slate-100 bg-slate-50/60 py-16">
+          <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+            <h2 className="text-center text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">Frequently asked questions</h2>
+            <div className="mt-8 space-y-3">
+              {faqs.map((f) => (
+                <details key={f.q} className="group rounded-xl border border-slate-200 bg-white p-5">
+                  <summary className="cursor-pointer list-none font-semibold text-slate-900 marker:hidden">
+                    {f.q}
+                  </summary>
+                  <p className="mt-3 text-sm leading-relaxed text-slate-600">{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ─── SUGGEST A TOOL ──────────────────────────────────────────── */}
+        <section className="py-16">
+          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+            <div className="rounded-3xl bg-gradient-to-r from-blue-600 to-indigo-600 px-6 py-12 text-center text-white sm:px-12">
+              <h2 className="text-2xl font-extrabold sm:text-3xl">Missing a tool?</h2>
+              <p className="mx-auto mt-3 max-w-xl text-blue-100">
+                Tell us which tool you would like to see listed. Every suggestion is read.
+              </p>
+              <Link
+                href="/contact#suggest"
+                className="mt-6 inline-block rounded-xl bg-white px-6 py-3 text-sm font-bold text-blue-700 transition hover:bg-blue-50"
+              >
+                Suggest a tool
               </Link>
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      {/* Long Educational Content */}
-      <section className="py-24 px-4">
-        <div className="max-w-4xl mx-auto space-y-16">
-          <div className="text-center space-y-4 max-w-2xl mx-auto">
-            <span className="inline-block text-xs font-semibold tracking-widest text-primary uppercase">
-              Deep Dive
-            </span>
-            <h2 className="text-4xl md:text-5xl font-bold tracking-tight">A Practical Guide to File Tools</h2>
-            <p className="text-muted-foreground text-lg">
-              Understanding what these tools actually do — and why processing happens in your
-              browser instead of on a server — helps you pick the right tool for the job.
-            </p>
-          </div>
-
-          <div className="space-y-6">
-            <div className="rounded-3xl border bg-card/50 backdrop-blur-sm p-8 space-y-3">
-              <h3 className="text-xl font-bold">Understanding Image Compression</h3>
-              <p className="text-muted-foreground leading-relaxed">
-                Image compression reduces a photo&apos;s file size by removing redundant or less
-                noticeable data. Lossy compression, used by formats like JPG and WebP, discards
-                some detail permanently in exchange for a much smaller file — usually without any
-                visible difference at normal viewing sizes. Lossless compression, used by PNG,
-                preserves every original pixel but produces larger files as a result. Our{' '}
-                <Link href="/tools/compressor" className="text-primary underline underline-offset-2">
-                  Image Compressor
-                </Link>{' '}
-                uses adjustable lossy compression so you can find the exact balance between file
-                size and visual quality for your specific use case, whether that&apos;s a website
-                thumbnail or a print-ready photo.
-              </p>
-            </div>
-
-            <div className="rounded-3xl border bg-card/50 backdrop-blur-sm p-8 space-y-3">
-              <h3 className="text-xl font-bold">Why Image Format Conversion Matters</h3>
-              <p className="text-muted-foreground leading-relaxed">
-                Not every format works everywhere. HEIC, the default format on modern iPhones,
-                isn&apos;t recognized by many Windows applications and older Android devices. SVG,
-                great for scalable logos, can&apos;t be pasted directly into most photo editors. WebP
-                loads faster on websites but isn&apos;t accepted by every upload form. Converting
-                between formats — through tools like{' '}
-                <Link href="/tools/image-converter" className="text-primary underline underline-offset-2">
-                  Image Converter
-                </Link>
-                ,{' '}
-                <Link href="/tools/heic-to-jpg" className="text-primary underline underline-offset-2">
-                  HEIC to JPG
-                </Link>
-                , or{' '}
-                <Link href="/tools/webp-converter" className="text-primary underline underline-offset-2">
-                  WebP Converter
-                </Link>{' '}
-                — is less about preference and more about compatibility: making sure the file
-                actually opens where you&apos;re sending it.
-              </p>
-            </div>
-
-            <div className="rounded-3xl border bg-card/50 backdrop-blur-sm p-8 space-y-3">
-              <h3 className="text-xl font-bold">PDF Utilities for Everyday Documents</h3>
-              <p className="text-muted-foreground leading-relaxed">
-                PDFs remain the standard format for anything that needs to look the same on every
-                device — contracts, applications, reports. But a single PDF workflow rarely covers
-                every situation: sometimes you need to combine several scanned pages into one file
-                with{' '}
-                <Link href="/tools/pdf-merge" className="text-primary underline underline-offset-2">
-                  PDF Merge
-                </Link>
-                , pull out just a few pages with{' '}
-                <Link href="/tools/pdf-split" className="text-primary underline underline-offset-2">
-                  PDF Split
-                </Link>
-                , or turn image files into a submittable PDF with{' '}
-                <Link href="/tools/image-to-pdf" className="text-primary underline underline-offset-2">
-                  Image to PDF
-                </Link>
-                . Doing this in a browser avoids installing desktop PDF software just for a
-                one-time task.
-              </p>
-            </div>
-
-            <div className="rounded-3xl border bg-card/50 backdrop-blur-sm p-8 space-y-3">
-              <h3 className="text-xl font-bold">Browser-Based Processing and File Security</h3>
-              <p className="text-muted-foreground leading-relaxed">
-                The core design decision behind OLD TOOLS is that processing happens entirely
-                client-side — inside your browser, using your device&apos;s own processing power.
-                Traditional online tools upload your file to a remote server, process it there,
-                and send back the result; during that round trip, your file exists on infrastructure
-                you have no visibility into. Browser-based tools skip that step entirely. Your photo
-                of a bank statement, your child&apos;s document scan, or your unpublished design file
-                stays on your device the entire time — it&apos;s simply read into memory, transformed
-                using standard web APIs, and offered back to you as a download. There is no
-                database entry, no temporary storage bucket, and nothing to accidentally leave
-                exposed on a misconfigured server.
-              </p>
-            </div>
-
-            <div className="rounded-3xl border bg-card/50 backdrop-blur-sm p-8 space-y-3">
-              <h3 className="text-xl font-bold">Online Productivity Without the Overhead</h3>
-              <p className="text-muted-foreground leading-relaxed">
-                A lot of everyday tasks don&apos;t need a full desktop application — they need a quick,
-                reliable tool that&apos;s available the moment you think of it. Checking a word count
-                before submitting an assignment, formatting a JSON response while debugging an API,
-                or generating a strong password for a new account are all two-minute tasks that
-                shouldn&apos;t require downloading software. Keeping these tools free, fast, and
-                install-free is a deliberate choice to reduce friction for exactly that kind of
-                everyday work.
-              </p>
-            </div>
-
-            <div className="rounded-3xl border bg-card/50 backdrop-blur-sm p-8 space-y-3">
-              <h3 className="text-xl font-bold">Best Practices When Working With Files Online</h3>
-              <ul className="list-disc list-outside pl-5 space-y-2 text-muted-foreground leading-relaxed">
-                <li>
-                  Prefer tools that clearly state they process files locally, especially for
-                  personal documents like ID scans or financial statements.
-                </li>
-                <li>
-                  Compress images before uploading them to websites or forms — large files slow
-                  down page loads and can hit upload size limits.
-                </li>
-                <li>
-                  Double-check exact pixel dimensions and file size limits before submitting
-                  document photos, since requirements vary between forms and countries.
-                </li>
-                <li>
-                  Keep a backup of the original file before converting or compressing, in case you
-                  need the unmodified version later.
-                </li>
-                <li>
-                  Use a password manager alongside a generator like our{' '}
-                  <Link href="/tools/password-generator" className="text-primary underline underline-offset-2">
-                    Password Generator
-                  </Link>{' '}
-                  so unique, strong passwords stay practical across every account.
-                </li>
-              </ul>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* 4. Who It's For */}
-      <section className="py-24 px-4 bg-muted/30">
-        <div className="max-w-6xl mx-auto space-y-16">
-          <div className="text-center space-y-4 max-w-2xl mx-auto">
-            <span className="inline-block text-xs font-semibold tracking-widest text-primary uppercase">
-              Who It&apos;s For
-            </span>
-            <h2 className="text-4xl md:text-5xl font-bold tracking-tight">
-              Students, Designers, Developers, Businesses &amp; Content Creators
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5">
-            {[
-              { icon: GraduationCap, label: 'Students' },
-              { icon: Paintbrush, label: 'Designers' },
-              { icon: Code2, label: 'Developers' },
-              { icon: Briefcase, label: 'Businesses' },
-              { icon: Star, label: 'Content Creators' },
-            ].map((item, idx) => (
-              <div
-                key={idx}
-                className="flex flex-col items-center justify-center gap-3 p-6 rounded-2xl border bg-card/50 backdrop-blur-sm text-center transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-lg"
-              >
-                <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
-                  <item.icon size={20} />
-                </div>
-                <span className="text-sm font-semibold">{item.label}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 5. Privacy & Security */}
-      <section className="py-24 px-4 bg-primary text-primary-foreground overflow-hidden relative">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full -mr-48 -mt-48 blur-3xl" />
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-black/10 rounded-full -ml-48 -mb-48 blur-3xl" />
-        <div className="max-w-4xl mx-auto text-center space-y-8 relative">
-          <span className="inline-block text-xs font-semibold tracking-widest text-primary-foreground/70 uppercase">
-            Privacy &amp; Security
-          </span>
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tight">
-            Privacy Is the Architecture, Not a Promise
-          </h2>
-          <p className="text-xl text-primary-foreground/80 leading-relaxed max-w-2xl mx-auto">
-            We don&apos;t ask you to trust a privacy policy about what happens to your uploaded
-            file — because there is no upload. Every tool is built so your file physically cannot
-            leave your device while it&apos;s being processed.
-          </p>
-          <div className="flex flex-wrap justify-center gap-4 pt-4">
-            {[
-              { icon: ServerOff, label: 'No File Uploads' },
-              { icon: Lock, label: 'Browser-Based Processing' },
-              { icon: ShieldCheck, label: 'No Account Required' },
-              { icon: CheckCircle2, label: 'No Account Required' },
-            ].map((item, idx) => (
-              <div
-                key={idx}
-                className="flex items-center gap-2 text-sm font-medium bg-white/10 backdrop-blur-sm px-5 py-2.5 rounded-full border border-white/20 hover:bg-white/15 transition-colors"
-              >
-                <item.icon size={16} />
-                {item.label}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Ad Space */}
-      <div className="max-w-7xl mx-auto px-4 w-full py-12">
-        <AdPlaceholder />
-      </div>
-
-      {/* FAQ Section */}
-      <FaqSection />
-
-      {/* 6. Final Call-To-Action */}
-      <section className="py-24 px-4">
-        <div className="max-w-5xl mx-auto relative overflow-hidden rounded-[2.5rem] border shadow-2xl">
-          <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-secondary/10" />
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-primary/10 rounded-full blur-3xl -z-10" />
-          <div className="relative glass p-12 md:p-20 text-center space-y-8">
-            <h2 className="text-4xl md:text-6xl font-bold tracking-tight leading-[1.1]">
-              Ready to Optimize <br className="hidden sm:block" /> Your Workflow?
-            </h2>
-            <p className="text-muted-foreground text-lg max-w-xl mx-auto">
-              Fast, free, and forever private — OLD TOOLS keeps your files on your device
-              while delivering professional results, every time.
-            </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
-              <Button size="lg" className="h-14 px-10 rounded-xl text-lg shadow-xl shadow-primary/25" asChild>
-                <Link href="/tools">
-                  Explore All {TOOL_COUNT_LABEL} Tools <ArrowRight className="ml-2" size={18} />
-                </Link>
-              </Button>
-              <Button size="lg" variant="outline" className="h-14 px-10 rounded-xl text-lg glass" asChild>
-                <Link href="/about">Learn More</Link>
-              </Button>
-            </div>
-          </div>
-        </div>
-      </section>
+        </section>
+      </main>
     </div>
   );
 }
