@@ -60,6 +60,50 @@ export const pricing: Record<string, PricingInfo> = {
       { name: "Max", price: "From $100/month" },
     ],
   },
+  figma: {
+    from: "Free",
+    plans: [
+      { name: "Starter", price: "Free" },
+      { name: "Professional (Full seat)", price: "$16/month per seat billed annually, or $20/month billed monthly" },
+      { name: "Organization (Full seat)", price: "$55/month per seat, billed annually" },
+    ],
+    note: "Prices are per seat. Dev and Collab seats cost less, and Enterprise costs more.",
+  },
+  "github-copilot": {
+    from: "Free",
+    plans: [
+      { name: "Free", price: "Free, with limited usage" },
+      { name: "Pro", price: "$10/month or $100/year" },
+      { name: "Pro+", price: "$39/month or $390/year" },
+      { name: "Max", price: "$100/month" },
+      { name: "Business", price: "$19 per user/month" },
+    ],
+    note: "GitHub lists Copilot as free for verified students.",
+  },
+  cursor: {
+    from: "Free",
+    plans: [
+      { name: "Hobby", price: "Free, with limited usage" },
+      { name: "Paid individual plans", price: "From $16/month" },
+    ],
+    note: "Cursor has changed its plan names and prices recently (older plans were Pro $20, Pro+ $60 and Ultra $200 per month). Check the official pricing page.",
+  },
+  "v0-by-vercel": {
+    from: "Free",
+    plans: [
+      { name: "Free", price: "Free, limited daily messages" },
+      { name: "Plus", price: "$30 per user/month" },
+      { name: "Business", price: "$100 per user/month" },
+    ],
+    note: "The older Premium plan ($20/month) is being phased out for new users. Enterprise pricing is custom.",
+  },
+  photopea: {
+    from: "Free",
+    plans: [
+      { name: "Free", price: "Free, with ads" },
+      { name: "Premium", price: "$5/month (removes ads)" },
+    ],
+  },
   audacity: { from: "Free", plans: [{ name: "Free", price: "Free" }] },
   "obs-studio": { from: "Free", plans: [{ name: "Free", price: "Free" }] },
   "visual-studio-code": { from: "Free", plans: [{ name: "Free", price: "Free" }] },
