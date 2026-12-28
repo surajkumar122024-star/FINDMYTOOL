@@ -8,7 +8,7 @@ const baseUrl = SITE_URL;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const tools = toolsData as Tool[];
-  const pages = ["", "/tools", "/guide", "/methodology", "/about", "/contact", "/privacy", "/terms", "/disclaimer", "/cookies"].map((p) => ({
+  const pages = ["", "/tools", "/pricing", "/guide", "/methodology", "/about", "/contact", "/privacy", "/terms", "/disclaimer", "/cookies"].map((p) => ({
     url: `${baseUrl}${p}`,
     lastModified: new Date(),
   }));

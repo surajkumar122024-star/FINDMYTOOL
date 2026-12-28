@@ -9,6 +9,8 @@ import ToolLogo from "@/components/ToolLogo";
 import ToolCard from "@/components/ToolCard";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import AdSlot from "@/components/AdSlot";
+import PricingTable from "@/components/PricingTable";
+import { pricing } from "@/data/pricing";
 
 const tools = toolsData as Tool[];
 const toSlug = (name: string) => name.toLowerCase().replace(/\s+/g, "-");
@@ -138,6 +140,8 @@ export default async function ToolPage({
           </div>
         )}
       </dl>
+
+      {pricing[tool.slug] && <PricingTable info={pricing[tool.slug]} toolName={tool.name} />}
 
       {detail && (
         <>
