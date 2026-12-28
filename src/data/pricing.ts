@@ -104,6 +104,51 @@ export const pricing: Record<string, PricingInfo> = {
       { name: "Premium", price: "$5/month (removes ads)" },
     ],
   },
+  chatgpt: {
+    from: "Free",
+    plans: [
+      { name: "Free", price: "Free, with limited usage" },
+      { name: "Go", price: "$8/month (US price, may include ads)" },
+      { name: "Plus", price: "$20/month" },
+      { name: "Pro", price: "From $100/month" },
+    ],
+    note: "Business and Enterprise plans are priced separately. Go pricing differs in some countries.",
+  },
+  "google-gemini": {
+    from: "Free",
+    plans: [
+      { name: "Free", price: "Free with a Google Account" },
+      { name: "Google AI Plus", price: "$4.99/month" },
+      { name: "Google AI Pro", price: "$19.99/month" },
+      { name: "Google AI Ultra", price: "From $99.99/month" },
+    ],
+    note: "US prices. Gemini is also sold inside Google Workspace business plans.",
+  },
+  canva: {
+    from: "Free",
+    plans: [
+      { name: "Free", price: "Free" },
+      { name: "Pro and Business", price: "See Canva's pricing page. Prices vary by country and billing period." },
+    ],
+  },
+  notion: {
+    from: "Free",
+    plans: [
+      { name: "Free", price: "Free" },
+      { name: "Plus", price: "$10 per member/month" },
+      { name: "Business", price: "$20 per member/month" },
+      { name: "Enterprise", price: "Custom pricing" },
+    ],
+    note: "Notion says yearly billing costs less than monthly billing.",
+  },
+  grammarly: {
+    from: "Free",
+    plans: [
+      { name: "Free", price: "Free" },
+      { name: "Pro", price: "$12 per member/month billed annually, or $30/month billed monthly" },
+      { name: "Enterprise", price: "Contact sales" },
+    ],
+  },
   audacity: { from: "Free", plans: [{ name: "Free", price: "Free" }] },
   "obs-studio": { from: "Free", plans: [{ name: "Free", price: "Free" }] },
   "visual-studio-code": { from: "Free", plans: [{ name: "Free", price: "Free" }] },
