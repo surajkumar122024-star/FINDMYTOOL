@@ -196,6 +196,56 @@ export const pricing: Record<string, PricingInfo> = {
       { name: "Business", price: "$10 per user/month, or $8 per user/month billed yearly" },
     ],
   },
+  loom: {
+    from: "Free",
+    plans: [
+      { name: "Starter", price: "Free, with 25 videos and a 5-minute limit per video" },
+      { name: "Business", price: "$18 per user/month (cheaper on annual billing)" },
+      { name: "Business + AI", price: "$24 per user/month" },
+      { name: "Enterprise", price: "Custom pricing" },
+    ],
+  },
+  linear: {
+    from: "Free",
+    plans: [
+      { name: "Free", price: "Free, with 2 teams and 250 issues" },
+      { name: "Basic", price: "$10 per user/month, billed yearly" },
+      { name: "Business", price: "$16 per user/month, billed yearly" },
+      { name: "Enterprise", price: "Custom pricing, annual billing" },
+    ],
+  },
+  replit: {
+    from: "Free",
+    plans: [
+      { name: "Starter", price: "Free, with limited usage" },
+      { name: "Core", price: "$20/month" },
+      { name: "Pro", price: "$100/month for up to 15 builders" },
+      { name: "Enterprise", price: "Custom pricing" },
+    ],
+    note: "Paid plans include monthly AI credits. Extra usage is billed pay-as-you-go. Annual billing is cheaper.",
+  },
+  descript: {
+    from: "Free",
+    plans: [
+      { name: "Free", price: "Free, with 1 media hour a month" },
+      { name: "Hobbyist", price: "$16 per person/month billed annually ($24 billed monthly)" },
+      { name: "Creator", price: "$24 per person/month billed annually ($35 billed monthly)" },
+      { name: "Business", price: "$50 per person/month billed annually ($65 billed monthly)" },
+    ],
+    note: "Enterprise pricing is quoted by sales.",
+  },
+  elevenlabs: {
+    from: "Free",
+    plans: [
+      { name: "Free", price: "Free, 10,000 credits a month, no commercial license" },
+      { name: "Starter", price: "$6/month" },
+      { name: "Creator", price: "$22/month" },
+      { name: "Pro", price: "$99/month" },
+      { name: "Scale", price: "$299/month" },
+      { name: "Business", price: "$990/month" },
+    ],
+    note: "Prices are for monthly billing. Annual billing gives two months free. First-month offers change often. Enterprise is custom.",
+  },
   audacity: { from: "Free", plans: [{ name: "Free", price: "Free" }] },
   "obs-studio": { from: "Free", plans: [{ name: "Free", price: "Free" }] },
   "visual-studio-code": { from: "Free", plans: [{ name: "Free", price: "Free" }] },

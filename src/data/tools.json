@@ -98,7 +98,8 @@
       "Video Messaging",
       "Team Communication",
       "Productivity"
-    ]
+    ],
+    "pricingChecked": "December 2026"
   },
   {
     "id": "7",
@@ -337,7 +338,8 @@
       "Issue Tracker",
       "Agile",
       "Software Team"
-    ]
+    ],
+    "pricingChecked": "December 2026"
   },
   {
     "id": "21",
@@ -556,7 +558,8 @@
       "Cloud IDE",
       "Beginners",
       "Hosting"
-    ]
+    ],
+    "pricingChecked": "December 2026"
   },
   {
     "id": "35",
