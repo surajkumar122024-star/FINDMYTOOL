@@ -246,6 +246,55 @@ export const pricing: Record<string, PricingInfo> = {
     ],
     note: "Prices are for monthly billing. Annual billing gives two months free. First-month offers change often. Enterprise is custom.",
   },
+  buffer: {
+    from: "Free",
+    plans: [
+      { name: "Free", price: "Free, up to 3 channels and 10 scheduled posts per channel" },
+      { name: "Essentials", price: "From $6 per channel/month ($5 billed yearly)" },
+      { name: "Team", price: "From $12 per channel/month ($10 billed yearly)" },
+    ],
+    note: "Paid plans are priced per connected channel, and the per-channel rate drops as you add channels. Paid plans offer a 14-day free trial.",
+  },
+  capcut: {
+    from: "Free",
+    plans: [
+      { name: "Free", price: "Free" },
+      { name: "Pro", price: "$19.99/month or $179.99/year" },
+      { name: "Ultra", price: "$79/month" },
+      { name: "Team", price: "$12.49 per seat/month" },
+    ],
+    note: "US web prices. CapCut says prices vary by region, device and promotions, and app store prices can differ.",
+  },
+  deepl: {
+    from: "Free",
+    plans: [
+      { name: "Free", price: "Free, 50,000 characters a month" },
+      { name: "Individual", price: "$8.74/month billed annually" },
+      { name: "Team", price: "$28.74 per user/month billed annually" },
+      { name: "Business", price: "$57.49 per user/month billed annually" },
+      { name: "Enterprise", price: "Custom pricing" },
+    ],
+    note: "US prices. Prices differ by region (euros in Europe). Paid plans offer a 30-day free trial.",
+  },
+  quillbot: {
+    from: "Free",
+    plans: [
+      { name: "Free", price: "Free, paraphrases up to 125 words at a time" },
+      { name: "Premium", price: "$19.95/month, $39.95 every 3 months, or $99.95/year" },
+    ],
+    note: "QuillBot may show lower prices outside the US.",
+  },
+  ubersuggest: {
+    from: "Free",
+    plans: [
+      { name: "Free", price: "Free, with limited searches" },
+      { name: "Individual", price: "$29/month ($16/month billed yearly)" },
+      { name: "Business", price: "$49/month" },
+      { name: "Enterprise / Agency", price: "$99/month" },
+      { name: "Lifetime plans", price: "One-time $290, $490 or $990 depending on the tier" },
+    ],
+    note: "Monthly plans offer a one-time 7-day free trial. Lifetime purchases are final and non-refundable.",
+  },
   audacity: { from: "Free", plans: [{ name: "Free", price: "Free" }] },
   "obs-studio": { from: "Free", plans: [{ name: "Free", price: "Free" }] },
   "visual-studio-code": { from: "Free", plans: [{ name: "Free", price: "Free" }] },
