@@ -149,6 +149,53 @@ export const pricing: Record<string, PricingInfo> = {
       { name: "Enterprise", price: "Contact sales" },
     ],
   },
+  semrush: {
+    from: "Free",
+    plans: [
+      { name: "Free account", price: "Free, with very limited usage" },
+      { name: "Pro", price: "$139.95/month" },
+      { name: "Guru", price: "$249.95/month" },
+      { name: "Business", price: "$499.95/month" },
+    ],
+    note: "These are monthly-billing prices for the SEO Toolkit. Annual billing is cheaper. Semrush also sells newer Semrush One bundles that start higher.",
+  },
+  mailchimp: {
+    from: "Free",
+    plans: [
+      { name: "Free", price: "Free, for up to 250 contacts with sending limits" },
+      { name: "Essentials", price: "From $13/month" },
+      { name: "Standard", price: "From $20/month" },
+      { name: "Premium", price: "From $350/month" },
+    ],
+    note: "Prices rise as your contact list grows. Essentials and Standard offer a free trial.",
+  },
+  hubspot: {
+    from: "Free",
+    plans: [
+      { name: "Free", price: "Free for up to 2 users" },
+      { name: "Starter", price: "From $7 per seat/month" },
+      { name: "Professional", price: "From $1,300/month" },
+      { name: "Enterprise", price: "From $4,700/month" },
+    ],
+    note: "Prices depend on the HubSpot product (Marketing, Sales, Service and others) and on seats or contacts. Check the official pricing page for your setup.",
+  },
+  trello: {
+    from: "Free",
+    plans: [
+      { name: "Free", price: "Free, for up to 10 collaborators per Workspace" },
+      { name: "Standard", price: "$5 per user/month billed annually ($6 billed monthly)" },
+      { name: "Premium", price: "$10 per user/month billed annually ($12.50 billed monthly)" },
+      { name: "Enterprise", price: "$17.50 per user/month billed annually" },
+    ],
+  },
+  todoist: {
+    from: "Free",
+    plans: [
+      { name: "Beginner", price: "Free" },
+      { name: "Pro", price: "$7/month, or $60/year" },
+      { name: "Business", price: "$10 per user/month, or $8 per user/month billed yearly" },
+    ],
+  },
   audacity: { from: "Free", plans: [{ name: "Free", price: "Free" }] },
   "obs-studio": { from: "Free", plans: [{ name: "Free", price: "Free" }] },
   "visual-studio-code": { from: "Free", plans: [{ name: "Free", price: "Free" }] },

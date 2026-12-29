@@ -167,7 +167,8 @@
       "Automation",
       "Newsletters",
       "Campaigns"
-    ]
+    ],
+    "pricingChecked": "December 2026"
   },
   {
     "id": "11",
@@ -618,7 +619,8 @@
       "CRM",
       "Marketing",
       "Email"
-    ]
+    ],
+    "pricingChecked": "December 2026"
   },
   {
     "id": "39",
@@ -633,7 +635,8 @@
       "Kanban",
       "Tasks",
       "Teams"
-    ]
+    ],
+    "pricingChecked": "December 2026"
   },
   {
     "id": "40",
@@ -648,6 +651,7 @@
       "To-do",
       "Tasks",
       "Planner"
-    ]
+    ],
+    "pricingChecked": "December 2026"
   }
 ]
