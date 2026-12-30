@@ -295,6 +295,51 @@ export const pricing: Record<string, PricingInfo> = {
     ],
     note: "Monthly plans offer a one-time 7-day free trial. Lifetime purchases are final and non-refundable.",
   },
+  tinypng: {
+    from: "Free",
+    plans: [
+      { name: "Web Free", price: "Free, 20 images per session, up to 5 MB each" },
+      { name: "Web Pro", price: "$39/year, files up to 75 MB" },
+      { name: "Web Ultra", price: "$149/year, files up to 150 MB and unlimited conversions" },
+    ],
+    note: "Prices are per user license. A separate pay-per-use developer API is also available.",
+  },
+  "remove-bg": {
+    from: "Free",
+    plans: [
+      { name: "Free", price: "Free low-resolution previews (up to 0.25 megapixels)" },
+      { name: "Subscription", price: "Monthly credits for full-resolution images (up to 50 megapixels) and commercial use" },
+      { name: "Pay-as-you-go", price: "Credits you buy once, valid for up to 2 years" },
+    ],
+    note: "One credit is used per full-resolution image. See remove.bg's pricing page for the current price per credit.",
+  },
+  smallpdf: {
+    from: "Free",
+    plans: [
+      { name: "Free", price: "Free, with limited tasks and downloads" },
+      { name: "Pro", price: "$15/month, or $120/year" },
+      { name: "Team", price: "$12 per seat/month, or $96 per seat/year (2 to 19 seats)" },
+      { name: "Business", price: "Custom pricing (20+ seats)" },
+    ],
+    note: "Paid plans offer a 7-day free trial.",
+  },
+  ilovepdf: {
+    from: "Free",
+    plans: [
+      { name: "Free", price: "Free, with limited document processing" },
+      { name: "Premium", price: "$60/year ($5/month billed annually), or $9/month billed monthly" },
+      { name: "Business", price: "Custom pricing" },
+    ],
+    note: "iLovePDF offers a free year of Premium to students and teachers through its education program. Mobile app prices differ.",
+  },
+  pdf2go: {
+    from: "Free",
+    plans: [
+      { name: "Free", price: "Free, with limited file processing" },
+      { name: "Starter", price: "Paid monthly or yearly. See PDF2Go's pricing page for the current price in your currency." },
+    ],
+    note: "PDF2Go says yearly billing gives two months free. Paid plans remove ads and raise file size limits.",
+  },
   audacity: { from: "Free", plans: [{ name: "Free", price: "Free" }] },
   "obs-studio": { from: "Free", plans: [{ name: "Free", price: "Free" }] },
   "visual-studio-code": { from: "Free", plans: [{ name: "Free", price: "Free" }] },

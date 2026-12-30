@@ -24,9 +24,9 @@ export default function PricingPage() {
       <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Pricing comparison" }]} />
       <h1 className="mt-6 text-3xl font-extrabold text-slate-900 sm:text-4xl">Pricing comparison</h1>
       <p className="mt-3 max-w-3xl leading-relaxed text-slate-600">
-        Pricing model and starting price for every tool in the directory. Exact prices are shown for {withPrices} of{" "}
-        {tools.length} tools so far, as of {PRICING_AS_OF}. For the others, open the tool page and check the official
-        site. Prices are in US dollars and change often.
+        Pricing model and starting price for every tool in the directory. Plan details are shown for {withPrices} of{" "}
+        {tools.length} tools, as of {PRICING_AS_OF}. A few vendors do not publish clear US dollar prices, so check their
+        official site. Prices are in US dollars and change often.
       </p>
 
       <div className="mt-8 overflow-x-auto rounded-2xl border border-slate-200 bg-white">
