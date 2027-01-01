@@ -53,6 +53,7 @@ export default function Footer() {
               <li><Link href="/tools" className={linkClass}>All Tools</Link></li>
               <li><Link href="/tools?pricing=Free" className={linkClass}>Free Tools</Link></li>
               <li><Link href="/pricing" className={linkClass}>Pricing Comparison</Link></li>
+              <li><Link href="/compare" className={linkClass}>Compare Tools</Link></li>
               <li><Link href="/search" className={linkClass}>Search</Link></li>
             </ul>
           </nav>

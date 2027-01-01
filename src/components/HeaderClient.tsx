@@ -90,6 +90,7 @@ export default function HeaderClient({ categories, lists }: Props) {
                 <Link href="/tools" className={`${itemCls} font-semibold`}>All tools directory</Link>
                 <Link href="/#trending" className={itemCls}>Popular tools</Link>
                 <Link href="/tools?pricing=Free" className={itemCls}>Free tools</Link>
+                <Link href="/compare" className={itemCls}>Compare tools</Link>
                 <Link href="/pricing" className={itemCls}>Pricing comparison</Link>
                 <p className="px-3 pb-1 pt-3 text-xs font-semibold uppercase tracking-wide text-zinc-400">Best tools for</p>
                 {lists.map((l) => (

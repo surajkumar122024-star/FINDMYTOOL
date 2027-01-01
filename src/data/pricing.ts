@@ -150,7 +150,7 @@ export const pricing: Record<string, PricingInfo> = {
     ],
   },
   semrush: {
-    from: "Free",
+    from: "From $139.95/month (very limited free account)",
     plans: [
       { name: "Free account", price: "Free, with very limited usage" },
       { name: "Pro", price: "$139.95/month" },

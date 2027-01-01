@@ -10,7 +10,9 @@ import ToolCard from "@/components/ToolCard";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import AdSlot from "@/components/AdSlot";
 import PricingTable from "@/components/PricingTable";
+import { editorNotes } from "@/data/notes";
 import { pricing } from "@/data/pricing";
+import { comparisonsFor, pairSlug } from "@/data/comparisons";
 
 const tools = toolsData as Tool[];
 const toSlug = (name: string) => name.toLowerCase().replace(/\s+/g, "-");
@@ -38,14 +40,6 @@ export async function generateMetadata({
   };
 }
 
-function pricingAnswer(tool: Tool) {
-  if (tool.pricing === "Free")
-    return `${tool.name} is listed as free to use. Limits or optional extras can still apply, so check the official website for the current terms.`;
-  if (tool.pricing === "Paid")
-    return `${tool.name} is a paid product. Some vendors offer a trial, so check the official website for current plans and prices.`;
-  return `${tool.name} has a free plan or trial, with paid plans that unlock more features or higher limits. Check the official website for what the free plan includes today.`;
-}
-
 export default async function ToolPage({
   params,
 }: {
@@ -65,20 +59,6 @@ export default async function ToolPage({
     ...alternatives,
     ...tools.filter((t) => t.category === tool.category && t.id !== tool.id && !alternatives.some((a) => a.id === t.id)),
   ].slice(0, 3);
-
-  const faqs = detail
-    ? [
-        { q: `Is ${tool.name} free?`, a: pricingAnswer(tool) },
-        { q: `What is ${tool.name} best for?`, a: `${detail.bestFor.join("; ")}.` },
-        { q: `What are the downsides of ${tool.name}?`, a: `${detail.cons.join("; ")}.` },
-        {
-          q: `What are alternatives to ${tool.name}?`,
-          a: alternatives.length
-            ? `Options we list include ${alternatives.map((a) => a.name).join(", ")}.`
-            : `We do not list a close alternative yet. Browse the ${tool.category} category for similar tools.`,
-        },
-      ]
-    : [];
 
   return (
     <main className="mx-auto max-w-3xl px-4 py-12">
@@ -141,6 +121,16 @@ export default async function ToolPage({
         )}
       </dl>
 
+      {editorNotes[tool.slug] && (
+        <aside className="mt-6 rounded-2xl border-l-4 border-indigo-500 bg-indigo-50/60 p-5" aria-labelledby="editor-note">
+          <h2 id="editor-note" className="text-sm font-bold uppercase tracking-wide text-indigo-700">
+            {editorNotes[tool.slug].handsOn ? "From the editor\u2019s own use" : "Editor\u2019s note"}
+          </h2>
+          <p className="mt-2 leading-relaxed text-slate-800">{editorNotes[tool.slug].text}</p>
+          <p className="mt-2 text-xs text-slate-500">Written {editorNotes[tool.slug].date}</p>
+        </aside>
+      )}
+
       {pricing[tool.slug] && <PricingTable info={pricing[tool.slug]} toolName={tool.name} />}
 
       {detail && (
@@ -176,15 +166,6 @@ export default async function ToolPage({
 
           <AdSlot slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_INARTICLE} />
 
-          <h2 className="mt-8 text-xl font-bold text-slate-900">Frequently asked questions</h2>
-          <div className="mt-3 space-y-3">
-            {faqs.map((f) => (
-              <details key={f.q} className="rounded-xl border border-slate-200 bg-white p-4">
-                <summary className="cursor-pointer font-semibold text-slate-900">{f.q}</summary>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">{f.a}</p>
-              </details>
-            ))}
-          </div>
         </>
       )}
 
@@ -208,6 +189,24 @@ export default async function ToolPage({
         Plans and prices change often. Check the official site for current details. See our{" "}
         <Link href="/disclaimer" className="underline">disclaimer</Link>.
       </p>
+
+      {comparisonsFor(tool.slug).length > 0 && (
+        <section className="mt-12" aria-labelledby="compare-links">
+          <h2 id="compare-links" className="text-xl font-bold text-slate-900">Compare {tool.name}</h2>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {comparisonsFor(tool.slug).map((c) => {
+              const other = tools.find((t) => t.slug === (c.a === tool.slug ? c.b : c.a));
+              return (
+                <li key={pairSlug(c)}>
+                  <Link href={`/compare/${pairSlug(c)}`} className="inline-block rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-indigo-600 hover:border-indigo-200">
+                    {tool.name} vs {other?.name}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
 
       {related.length > 0 && (
         <section className="mt-14" aria-labelledby="related">

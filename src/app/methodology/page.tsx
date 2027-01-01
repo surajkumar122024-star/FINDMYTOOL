@@ -83,6 +83,13 @@ export default function MethodologyPage() {
         their view.
       </p>
 
+      <h2 className="mt-10 text-2xl font-bold text-slate-900">Editor&apos;s notes</h2>
+      <p className="mt-3 leading-relaxed">
+        Some tool pages include an editor&apos;s note. A note headed &ldquo;From the editor&apos;s own use&rdquo; is based on
+        the editor actually using the tool. A plain &ldquo;Editor&apos;s note&rdquo; is based on other checked information.
+        Pages without a note have not been added to yet.
+      </p>
+
       <h2 className="mt-10 text-2xl font-bold text-slate-900">Independence</h2>
       <ul className="mt-3 list-disc space-y-2 pl-6 leading-relaxed">
         <li>Tools cannot pay to be listed or to change what we write.</li>
